@@ -213,6 +213,8 @@ button.cyn{padding:4px 14px!important;font-size:20px}
 #acc .tub{padding:14px 18px 18px}
 #acc .tub p{margin:0 0 10px;font-weight:700}
 .c.accb{border-left:8px solid var(--ac)}
+#acc .igs{margin:0 0 10px;padding-left:22px}
+#acc .igs li{margin:0 0 8px;line-height:1.4}
 .c.hq b{display:block;font-size:16px;line-height:1.3}
 .hqe{display:inline-block;background:#000;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;margin-bottom:8px;transform:skew(-8deg)}.scn.cb{background-color:#000;background-size:cover;background-position:center}
 .hstage{position:relative;height:clamp(250px,74vw,330px);margin:2px 0 14px}
@@ -1324,6 +1326,25 @@ function hnDef(){if(!S.ob||!isFem()||S.hnDef)return;S.hnDef=1;S.own=S.own||[];if
 hnDef();
 // на первом экране знакомства портрет меняется по выбранному полу
 {const _o=onb;onb=function(){let h=_o();if(Q.sx=='Женский')h=h.replace(heroArt(3),heroArt(AVF.indexOf('hn4')));return h}}
+
+// ===== block27: как поставить сайт на iPhone =====
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}})();
+const isWebSite=!NATIVE&&!inFrame&&/^https?:/.test(location.protocol);
+const iosHintOn=()=>isIOS&&isWebSite&&!isStandalone&&syLs('phIosHint')!='off';
+function phBox(t,ico,h){const o=$('#acc')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'acc'}));o.innerHTML=px(`<div class='tuc'><div class='tuh'><span class='hmic'>${ic(ico)}</span><b>${t}</b></div><div class='tub'>${h}</div></div>`)}
+function iosGuide(){phBox('Hero на iPhone','phone',`<p>Поставь Hero на экран «Домой»: он будет открываться на весь экран, как обычное приложение.</p><ol class='igs'>
+<li>Открой <b>${esc(location.host||'сайт приложения')}</b> в <b>Safari</b>.</li>
+<li>Нажми <b>«•••»</b> справа от адресной строки, потом <b>«Поделиться»</b>. До iOS 26 кнопка «Поделиться» стоит сразу внизу экрана: квадрат со стрелкой вверх.</li>
+<li>Прокрути список вниз и выбери <b>«На экран „Домой“»</b>.</li>
+<li>Оставь включённым <b>«Открыть как веб-приложение»</b> и нажми <b>«Добавить»</b>.</li>
+<li>Открывай Hero с новой иконки и войди в аккаунт (Герой › шестерёнка). У приложения с экрана «Домой» своя память, отдельная от Safari, а с аккаунтом прогресс будет общим.</li></ol>
+<button style='width:100%;margin-top:6px' onclick="accClose()">Понятно</button>${iosHintOn()?`<button class='g' style='width:100%;margin-top:8px' onclick="syLs('phIosHint','off');accClose();r()">Больше не напоминать</button>`:''}`)}
+const iosCard=()=>iosHintOn()?`<div class='c accb'><div class='row sp' style='flex-wrap:nowrap'><div><b>Поставь Hero на iPhone</b><div class='mu'>Иконка на экране «Домой», без адресной строки.</div></div><button onclick="iosGuide()">Как</button></div></div>`:'';
+{const _v=view;view=function(){const h=_v(),k=iosCard();if(!k)return h;const m=h.match(/<div class='cx'>[^<]*<\/div><\/div>/);return m?h.slice(0,m.index+m[0].length)+k+h.slice(m.index+m[0].length):k+h}}
+{const _o=onb;onb=function(){return iosCard()+_o()}}
+const appCard=()=>isWebSite&&!isStandalone?`<div class='c'><h3>Приложение на телефон</h3><div class='mu'>iPhone: добавь сайт на экран «Домой» через Safari. Android: в Chrome открой меню ⋮ и выбери «Добавить на главный экран» или «Установить приложение».</div><div class='row' style='margin-top:8px'><button onclick="iosGuide()">Инструкция для iPhone</button></div></div>`:'';
+{const _s=setView;setView=function(){const h=_s(),a="<h2>Настройки</h2>"+accCard();return h.includes(a)?h.replace(a,a+appCard()):h.replace("<h2>Настройки</h2>","<h2>Настройки</h2>"+appCard())}}
 
 function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
