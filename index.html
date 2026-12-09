@@ -446,7 +446,7 @@ ${S.plan.length?`<div class="c"><h3>План (тап по кружкам = по�
 if(T=='coach')return `<h2>🦊 Сенсей-тренер</h2><div class='c mu'>Спроси про план, питание, восстановление, мотивацию. Тренер видит твой профиль и прогресс. Это не врач.</div><div id='cl'>${(S.ch||[]).map(x=>`<div class='c b' style='white-space:pre-wrap;${x.role=='user'?'background:#d9f6ff;margin-left:30px':'margin-right:30px'}'>${esc(x.content)}</div>`).join('')}</div><div class='row'><input id='ci' placeholder='Спроси сенсея…'><button onclick="ask()">Спросить</button></div><div class='row' style='margin-top:8px'>${['Что тренировать сегодня?','Как не сорваться?','Составь меню на день'].map(q=>`<button class='chip' onclick="$('#ci').value='${q}';ask()">${q}</button>`).join('')}</div>${NATIVE||!window.claude?`<div class='c' style='margin-top:14px'><h3>Подключение сенсея</h3><div class='mu'>В приложении сенсею нужен свой прокси (папка coach-proxy в проекте). Вставь адрес и пароль.</div><input id='cu' placeholder='https://…workers.dev' value='${esc(S.cu||'')}' style='margin-top:8px;width:100%'><input id='ct' placeholder='пароль' value='${esc(S.ct||'')}' style='margin-top:8px;width:100%'><button style='margin-top:8px' onclick="S.cu=$('#cu').value.trim();S.ct=$('#ct').value;save();toast('Сохранено')">Сохранить</button></div>`:''}`;
 if(T=='board'){const dn=S.qd[day()]||[];return `<h2>📜 Доска заказов</h2><div class='mu' style='margin-bottom:10px'>Новые заказы каждый день. Выполнено: ${dn.length}/5</div>${qlist().map(i=>{const q=QP[i],d=dn.includes(i);return `<div class='c' style='background:#f3e3bf;${d?'opacity:.55':''}'><b>${q[0]} ${q[1]}</b><div class='row sp' style='margin-top:6px'><span class='mu'>Награда: ${q[2]} XP</span><button class='${d?'k':''}' onclick="qk(${i})">${d?'✔ Выполнено':'Принять'}</button></div></div>`}).join('')}<div class='c'><h3>📚 Свиток дня</h3>${scroll()}</div>`}
 if(T=='hp'){const h=S.hl[day()]||{},ws=[...Array(7)].map((_,i)=>{const d=day(6-i);return[d.slice(8),(S.hl[d]||{}).st||0]}),mx=Math.max(8000,...ws.map(x=>x[1]));
-return `<h2>❤️ Здоровье</h2><div class="c mu">${NATIVE?'Данные Mi Band приходят через Health Connect: включи в Mi Fitness или Zepp Life синхронизацию с Health Connect.<br><button onclick="syncHealth()" style="margin-top:6px">Обновить с браслета</button>':'В Android-приложении данные Mi Band приходят сами через Health Connect. В браузере вводи цифры из Mi Fitness вручную.'}</div>
+return `<h2>❤️ Здоровье</h2><div class="c mu">${NATIVE?'Данные Mi Band приходят через Health Connect: включи в Mi Fitness или Zepp Life синхронизацию с Health Connect.<div class="row" style="margin-top:8px"><button onclick="syncHealth(1)">Обновить с браслета</button><button class="g" onclick="hcHelp()">Как настроить</button></div>':'В Android-приложении данные Mi Band приходят сами через Health Connect. В браузере вводи цифры из Mi Fitness вручную.'}</div>
 <div class="c"><div class="row sp"><b>Шаги</b><span>${h.st||0} / 8000</span></div>${bars(Math.min(100,(h.st||0)/80))}<div id="live" style="margin-top:8px">${h.hr?'❤️ '+h.hr+' уд/мин':'Пульс не измерен'}</div><div class="mu">${h.sl?'Сон: '+h.sl+' ч · ':''}${h.w?'Вес: '+h.w+' кг':''}</div></div>
 <div class="c"><h3>Данные за сегодня</h3><div class="row"><input id="hs" type="number" placeholder="шаги"><input id="hr" type="number" placeholder="пульс"><input id="hz" type="number" step="0.1" placeholder="сон, ч"><input id="hw" type="number" step="0.1" placeholder="вес, кг"></div><div class="row" style="margin-top:8px"><button onclick="saveH()">Сохранить</button><button class="g" onclick="bt()">Пульс по Bluetooth</button><button class="g" onclick="nt()">Напоминания</button></div><div class="mu" style="margin-top:6px">8000 шагов за день дают +30 XP.</div></div>
 <div class="c"><h3>Шаги за 7 дней</h3><div class="st">${ws.map(w=>`<div><i style="height:${w[1]/mx*50}px"></i>${w[0]}</div>`).join('')}</div></div>`}
@@ -1185,7 +1185,7 @@ setInterval(bgTick,1200);
 {const _c=closeWo;closeWo=function(){_c.apply(this,arguments);setTimeout(bgTick,30)}}
 function bgSet(on){S.bgm=on;save();if(on)bgStart();bgTick();r()}
 function bgVolSet(v){S.bgv=Math.max(0,Math.min(1,v/100));save();bgTick()}
-const bgCard=()=>`<div class='c'><h3>Музыка</h3><div class='row'><button class='chip ${bgOn()?'on':''}' onclick="bgSet(${!bgOn()})">${ic('note')} Фоновая музыка: ${bgOn()?'вкл':'выкл'}</button></div><div class='mu' style='margin-top:10px'>Громкость</div><input type='range' min='0' max='100' value='${Math.round(bgVol()*100)}' oninput="bgVolSet(this.value)" style='width:100%;accent-color:var(--ac)'><div class='mu' style='margin-top:6px'>Своя тема на каждый экран: меню, тренировка, босс, утро, вечер и дневник. Пока играет твоя музыка из вкладки «Музыка», фоновая молчит.</div></div>`;
+const bgCard=()=>`<div class='c'><h3>Музыка</h3><div class='row'><button class='chip ${bgOn()?'on':''}' onclick="bgSet(${!bgOn()})">${ic('note')} Фоновая музыка: ${bgOn()?'вкл':'выкл'}</button></div><div class='mu' style='margin-top:10px'>Громкость</div><input type='range' min='0' max='100' value='${Math.round(bgVol()*100)}' oninput="bgVolSet(this.value)" style='width:100%;accent-color:var(--ac)'><div class='mu' style='margin-top:6px'>Своя тема на каждый экран: меню, тренировка, босс, утро и дневник. Пока играет твоя музыка из вкладки «Музыка», фоновая молчит.</div></div>`;
 {const _s=setView;setView=function(){return _s().replace("<div class='c'><h3>Герой</h3>",bgCard()+"<div class='c'><h3>Герой</h3>")}}
 // ===== block23: календарь цикла для героини =====
 const cyOn=()=>S.cy&&S.cy.on!=null?S.cy.on:((S.pf||{}).sx=='Женский');
@@ -1345,6 +1345,54 @@ const iosCard=()=>iosHintOn()?`<div class='c accb'><div class='row sp' style='fl
 {const _o=onb;onb=function(){return iosCard()+_o()}}
 const appCard=()=>isWebSite&&!isStandalone?`<div class='c'><h3>Приложение на телефон</h3><div class='mu'>iPhone: добавь сайт на экран «Домой» через Safari. Android: в Chrome открой меню ⋮ и выбери «Добавить на главный экран» или «Установить приложение».</div><div class='row' style='margin-top:8px'><button onclick="iosGuide()">Инструкция для iPhone</button></div></div>`:'';
 {const _s=setView;setView=function(){const h=_s(),a="<h2>Настройки</h2>"+accCard();return h.includes(a)?h.replace(a,a+appCard()):h.replace("<h2>Настройки</h2>","<h2>Настройки</h2>"+appCard())}}
+
+// ===== block28: Health Connect, пульс по Bluetooth в приложении, смена музыки =====
+const HC_TYPES=['Steps','HeartRateSeries','Weight'];
+syncHealth=async function(manual){if(!NATIVE)return;const H=plug('HealthConnect');if(!H)return manual&&hcHelp('none');
+let av;try{av=await H.checkAvailability()}catch(e){return manual&&hcHelp('none')}
+if(av&&av.availability&&av.availability!=='Available')return manual&&hcHelp(av.availability);
+let p;try{p=manual?await H.requestHealthPermissions({read:HC_TYPES,write:[]}):await H.checkHealthPermissions({read:HC_TYPES,write:[]})}catch(e){return manual&&hcHelp('perm')}
+if(!p||!(p.grantedPermissions||[]).length)return manual&&hcHelp('perm');
+const now=new Date(),s0=new Date();s0.setHours(0,0,0,0);const o=S.hl[day()]=S.hl[day()]||{};let got=0;
+const rr=async(type,from)=>{try{return (await H.readRecords({type,timeRangeFilter:{type:'between',startTime:from,endTime:now}})).records||[]}catch(e){return[]}};
+const st=await rr('Steps',s0);if(st.length){o.st=st.reduce((a,x)=>a+(x.count||0),0);got=1}
+const sm=(await rr('HeartRateSeries',new Date(Date.now()-864e5))).flatMap(x=>x.samples||[]);if(sm.length){o.hr=sm[sm.length-1].beatsPerMinute;got=1}
+const wg=await rr('Weight',new Date(Date.now()-30*864e5));if(wg.length){const x=wg[wg.length-1].weight;if(x&&x.value!=null){o.w=+(+x.value).toFixed(1);got=1}}
+S.sync=Date.now();save();r();if(manual)toast(got?'Данные браслета обновлены':'В Health Connect пока нет данных за сегодня. Проверь, что Mi Fitness или Zepp Life передаёт туда шаги')};
+async function hcOpen(){try{await plug('HealthConnect').openHealthConnectSetting()}catch(e){toast('Открой Health Connect в настройках телефона')}}
+function hcHelp(k){const why=k=='NotInstalled'?'На телефоне нет Health Connect. Установи его из Google Play: на Android 14 и новее он уже встроен в настройки.':k=='NotSupported'?'Этот телефон не поддерживает Health Connect. Вводи шаги и пульс вручную ниже.':k=='perm'?'Hero не получил доступ к данным Health Connect.':k=='none'?'Health Connect не ответил.':'Шаги, пульс и вес приходят с Mi Band через Health Connect. Настрой это один раз:';
+phBox('Шаги и пульс с браслета','heart',`<p>${why}</p>${k=='NotSupported'?'':`<ol class='igs'>
+<li>В <b>Mi Fitness</b> или <b>Zepp Life</b> открой профиль, найди пункт <b>Health Connect</b> и разреши передавать шаги, пульс и вес.</li>
+<li>Нажми <b>«Открыть Health Connect»</b> ниже, зайди в <b>«Разрешения приложений»</b>, выбери <b>Personality: Hero</b> и включи шаги, пульс и вес.</li>
+<li>Вернись сюда и нажми <b>«Обновить с браслета»</b>.</li></ol>
+<div class='mu'>Сон из Health Connect пока не читается: вводи его вручную в «Данные за сегодня».</div>
+<button style='width:100%;margin-top:10px' onclick="hcOpen()">Открыть Health Connect</button>`}<button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Закрыть</button>`)}
+// пульс по Bluetooth: в приложении через нативный модуль, в браузере через Web Bluetooth
+const HRS='0000180d-0000-1000-8000-00805f9b34fb',HRM='00002a37-0000-1000-8000-00805f9b34fb';
+const hexDV=v=>{if(v instanceof DataView)return v;const a=String(v||'').trim().split(/\s+/).filter(Boolean).map(x=>parseInt(x,16));return new DataView(new Uint8Array(a).buffer)};
+function hrSet(b){if(!b)return;(S.hl[day()]=S.hl[day()]||{}).hr=b;const el=$('#live');if(el)el.innerHTML=ic('heart')+' '+(+b)+' уд/мин'}
+function btHelp(t){phBox('Пульс по Bluetooth','heart',`<p>${t}</p><ol class='igs'>
+<li>Включи на телефоне <b>Bluetooth</b>${NATIVE?' и <b>геолокацию</b>':''}.</li>
+${NATIVE?`<li>Разреши Hero доступ к <b>устройствам поблизости</b> и <b>местоположению</b>: Настройки › Приложения › Personality: Hero › Разрешения.</li>`:`<li>Открой Hero в <b>Chrome</b> на Android или компьютере: Safari и iPhone не умеют Bluetooth на сайтах.</li>`}
+<li>На браслете включи <b>трансляцию пульса</b> (Heart rate broadcast): в настройках пульса на самом браслете или в Mi Fitness в настройках браслета.</li>
+<li>Нажми «Пульс по Bluetooth» и выбери браслет в списке.</li></ol>
+<button style='width:100%;margin-top:6px' onclick="accClose()">Понятно</button>`)}
+let BTN=null;
+async function btNative(){const B=plug('BluetoothLe');if(!B)return btHelp('Bluetooth-модуль не найден в этой версии приложения.');
+try{await B.initialize({})}catch(e){return btHelp('Нет разрешения на Bluetooth.')}
+try{const en=await B.isEnabled();if(en&&en.value===false){try{await B.requestEnable()}catch(e){return btHelp('Bluetooth выключен.')}}}catch(e){}
+let d;try{d=await B.requestDevice({services:[HRS]})}catch(e){const m=String(e&&e.message||e);return /cancel/i.test(m)?toast('Поиск отменён'):btHelp('Браслет с пульсом не найден.')}
+try{if(BTN&&BTN.id&&BTN.id!==d.deviceId){try{await B.disconnect({deviceId:BTN.id})}catch(e){}}
+for(const l of (BTN&&BTN.ls)||[]){try{l.remove()}catch(e){}}BTN={id:d.deviceId,ls:[]};
+BTN.ls.push(await B.addListener('disconnected|'+d.deviceId,()=>toast('Браслет отключился')));
+await B.connect({deviceId:d.deviceId});
+BTN.ls.push(await B.addListener('notification|'+d.deviceId+'|'+HRS+'|'+HRM,ev=>{const v=hexDV(ev&&ev.value);if(v.byteLength<2)return;hrSet(v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1))}));
+await B.startNotifications({deviceId:d.deviceId,service:HRS,characteristic:HRM});toast('Пульс подключён: '+(d.name||'браслет'))}catch(e){btHelp('Не удалось подключиться к браслету.')}}
+{const _b=bt;bt=function(){if(NATIVE)return btNative();if(!navigator.bluetooth)return btHelp('В этом браузере нет Bluetooth.');return _b.apply(this,arguments)}}
+// музыка: своя тема на экран, без подмены ночной темой по времени; неудачную загрузку пробуем снова через 30 секунд
+bgPick=function(){const wo=$('#wo');if(wo&&wo.style.display!='none')return (S.pb||S.ppb)?'boss':'battle';if(document.querySelector('.res .smi'))return 'morning';if(S.tab=='hero'&&cur()=='diary')return 'night';return 'main'};
+setInterval(()=>{for(const k in BG.fail){if(BG.fail[k]&&Date.now()-(BG.failT||0)>3e4)delete BG.fail[k]}},3e4);
+{const _s=bgSwitch;bgSwitch=async function(n){await _s(n);if(BG.fail[n])BG.failT=Date.now()}}
 
 function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
