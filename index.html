@@ -215,6 +215,49 @@ button.cyn{padding:4px 14px!important;font-size:20px}
 .c.accb{border-left:8px solid var(--ac)}
 #acc .igs{margin:0 0 10px;padding-left:22px}
 #acc .igs li{margin:0 0 8px;line-height:1.4}
+.moonc{border-left:8px solid #6b5cff}
+.moonc.on{background:#14112b!important;color:#fff!important;box-shadow:6px 6px 0 #6b5cff!important}
+.moonc.on .mu{color:#cfcaf7!important}
+.moonc .mt{display:block;font:400 26px/1 var(--fd);font-weight:var(--fw);letter-spacing:1px;color:#fff;text-shadow:3px 3px 0 #6b5cff;margin-bottom:4px}
+.moon{flex:none;filter:drop-shadow(0 0 10px rgba(255,250,220,.55))}
+#wo.moonf{background:radial-gradient(circle at 50% 0,#2a2160,#07060f 70%)!important}
+.gch{display:block;width:fit-content;max-width:100%;margin:-2px 0 12px;padding:6px 14px!important;background:#fff!important;color:#000!important;border:3px solid #000!important;transform:skew(-8deg);font-weight:700;box-shadow:4px 4px 0 var(--ac);font-size:14px;text-align:left}
+.gch b{color:var(--ac)}
+.gch.add{background:rgba(0,0,0,.35)!important;color:#fff!important;border:2px dashed #fff!important;box-shadow:none}
+.prin{margin:10px 0!important}
+.prin label{display:block}
+.prin input{width:100%;margin-top:2px;font-size:20px;font-weight:800}
+.trg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.trc{background:#fff;color:#000;border:3px solid #000;padding:10px;display:flex;flex-direction:column;gap:4px;opacity:.78;filter:grayscale(1)}
+.trc.on{opacity:1;filter:none;box-shadow:5px 5px 0 var(--ac)}
+.trc .hmic{width:34px;height:34px;display:grid;place-items:center;background:#000;color:#fff}
+.trc .hmic svg{width:20px;height:20px}
+.trc.on .hmic{background:var(--ac)}
+.trc small{font-size:12px;color:#444;line-height:1.3}
+.trc .trd{color:var(--ac);font-weight:700}
+.wrg{font:400 64px/1 var(--fd);font-weight:var(--fw);color:var(--ac);text-align:center;margin:6px 0;text-shadow:4px 4px 0 #000}
+.wrg.sm{font-size:36px;width:48px;flex:none;margin:0}
+.wrr{border-bottom:2px dashed #ddd;padding:6px 0}
+.wri{display:flex!important;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer}
+.chr{border-top:2px solid #eee;padding:8px 0}
+.lbr{padding:6px 4px;border-bottom:2px solid #eee;align-items:center}
+.lbr.me{background:linear-gradient(90deg,var(--acg),transparent)}
+.lbn{width:22px;font-size:20px;flex:none}
+.scode{font:800 24px/1 ui-monospace,Menlo,monospace;letter-spacing:3px}
+.sev{border-left:8px solid var(--ac)}
+.sev .sevt{font:400 22px/1.1 var(--fd);font-weight:var(--fw)}
+.sev-snow{background:linear-gradient(160deg,#fff 55%,#dff6ff)!important}
+.sev-bat{background:linear-gradient(160deg,#fff 55%,#ffe3c7)!important}
+.sev-heart,.sev-petal{background:linear-gradient(160deg,#fff 55%,#ffe0ee)!important}
+.sev-spark{background:linear-gradient(160deg,#fff 55%,#fff1c4)!important}
+#deco{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+#deco span{position:absolute;top:-24px;display:block;animation:dfall linear infinite;opacity:.8}
+#deco svg{width:100%;height:100%;display:block}
+.dsn{display:block;width:100%;height:100%;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.9)}
+.dpt{display:block;width:100%;height:70%;border-radius:60% 0;background:#ffb7d5}
+.dsp{display:block;width:100%;height:100%;border-radius:50%;background:#ffd23f;box-shadow:0 0 10px #ffb000}
+@keyframes dfall{from{transform:translate3d(0,-30px,0) rotate(0)}to{transform:translate3d(40px,110vh,0) rotate(360deg)}}
+#acc .hdg{margin-top:12px;font:12px/1.4 ui-monospace,Menlo,monospace;color:#666;word-break:break-word}
 .c.hq b{display:block;font-size:16px;line-height:1.3}
 .hqe{display:inline-block;background:#000;color:#fff;font-weight:800;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:3px 9px;margin-bottom:8px;transform:skew(-8deg)}.scn.cb{background-color:#000;background-size:cover;background-position:center}
 .hstage{position:relative;height:clamp(250px,74vw,330px);margin:2px 0 14px}
@@ -584,7 +627,7 @@ function cpCode(){const el=$('#hc'),v=el.value,man=()=>{el.select();toast('Вы�
 function addFriend(){const v=($('#fc').value||'').trim().replace(/^PH-/i,'');let o;try{o=JSON.parse(decodeURIComponent(escape(atob(v))))}catch(e){return toast('Код не распознан')}if(!o||o.v!==1||typeof o.i!='string'||!Array.isArray(o.s))return toast('Код не распознан');heroCode();if(o.i===S.hid)return toast('Это твой собственный код');const f={i:o.i.slice(0,16),n:String(o.n||'Герой').slice(0,24),r:String(o.r||'E').slice(0,2),x:+o.x||0,s:o.s.slice(0,6).map(n=>+n||0),a:Math.min(10,Math.max(0,o.a|0)),c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c:'#e5171f',u:Date.now()};S.fr=S.fr||[];const ex=S.fr.find(x=>x.i==f.i);if(ex){Object.assign(ex,f);save();toast('Данные «'+f.n+'» обновлены');r()}else{S.fr.push({...f,b:0,ld:'',ls:''});toast(f.n+' теперь твой конфидант');sUp({cha:2});r()}}
 function bond(i,k){const f=S.fr[i],key=k=='t'?'ld':'ls';if(f[key]==day())return toast('Сегодня уже отмечено');f[key]=day();const r0=brank(f.b);f.b+=k=='t'?3:1;const r1=brank(f.b);gain(k=='t'?25:5);sUp({cha:k=='t'?1:.5});if(r1>r0)setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>★</div><b>${esc(f.n)}</b><div class='mu'>Аркана: ${ARC[f.s.indexOf(Math.max(...f.s))]||ARC[0]}</div></div><div class='rl'>${r1}</div><div class='sf'>Ранг связи повышен</div>`,5400),900);r()}
 function rmF(i){if(RMI!==i){RMI=i;r();return}S.fr.splice(i,1);RMI=null;save();r()}
-function bondsView(){const fr=S.fr||[];return `<h2>Конфиданты</h2><div class='c'><h3>Твой код героя</h3><input id='hc' readonly value='${esc(heroCode())}'><div class='row' style='margin-top:8px'><button onclick="cpCode()">Скопировать код</button></div><div class='mu' style='margin-top:6px'>Отправь код другу, а его код вставь ниже. Код хранит снимок прогресса: когда вырастешь, пришли новый, и у друга обновится твоя карточка.</div></div><div class='c'><h3>Добавить друга</h3><input id='fc' placeholder='PH-...'><button style='margin-top:8px' onclick="addFriend()">Добавить по коду</button></div>`+(fr.length?fr.map((f,i)=>{const rk=brank(f.b),nx=BTH[rk],pv=BTH[rk-1],pc=rk>=10?100:(f.b-pv)/(nx-pv)*100;return `<div class='c'><div class='fr'><div class='sa' style='--au:${f.c};width:76px;height:76px'>${heroArt(f.a)}</div><div><b style='font-size:17px'>${esc(f.n)}</b><div class='mu'>Аркана: ${ARC[f.s.indexOf(Math.max(...f.s))]||ARC[0]} · ранг героя ${esc(f.r)}</div><div class='row' style='gap:4px;margin-top:6px'>${STS.map(([k,n],j)=>`<span class='lt'>${n.slice(0,3)} ${G[gr(f.s[j]||0)[0]]}</span>`).join('')}</div></div></div><div class='row sp' style='margin-top:10px'><b>Ранг связи ${rk}${rk>=10?' · MAX':''}</b><span class='mu'>код от ${new Date(f.u).toLocaleDateString('ru-RU')}</span></div><div class='bar'><i style='width:${pc}%;background:var(--ac)'></i></div><div class='row' style='margin-top:10px'><button onclick="bond(${i},'t')">${f.ld==day()?'✔ ':''}Тренировались вместе</button><button class='g' onclick="bond(${i},'s')">${f.ls==day()?'✔ ':''}Поддержал</button><button class='g' onclick="rmF(${i})">${RMI===i?'Точно удалить?':'Удалить'}</button></div></div>`}).join(''):`<div class='c mu'>Пока нет конфидантов. Обменяйтесь кодами героя: совместные тренировки и поддержка поднимают ранг связи и Харизму.</div>`)}
+function bondsView(){const fr=S.fr||[];return `<h2>Конфиданты</h2><div class='c'><h3>Твой код героя</h3><input id='hc' readonly value='${esc(heroCode())}'><div class='row' style='margin-top:8px'><button onclick="cpCode()">Скопировать код</button></div><div class='mu' style='margin-top:6px'>Отправь код другу, а его код вставь ниже. Код хранит снимок прогресса: когда вырастешь, пришли новый, и у друга обновится твоя карточка.</div></div><div class='c'><h3>Добавить друга</h3><input id='fc' placeholder='Короткий код или PH-...'><button style='margin-top:8px' onclick="addFriend()">Добавить по коду</button></div>`+(fr.length?fr.map((f,i)=>{const rk=brank(f.b),nx=BTH[rk],pv=BTH[rk-1],pc=rk>=10?100:(f.b-pv)/(nx-pv)*100;return `<div class='c'><div class='fr'><div class='sa' style='--au:${f.c};width:76px;height:76px'>${heroArt(f.a)}</div><div><b style='font-size:17px'>${esc(f.n)}</b><div class='mu'>Аркана: ${ARC[f.s.indexOf(Math.max(...f.s))]||ARC[0]} · ранг героя ${esc(f.r)}</div><div class='row' style='gap:4px;margin-top:6px'>${STS.map(([k,n],j)=>`<span class='lt'>${n.slice(0,3)} ${G[gr(f.s[j]||0)[0]]}</span>`).join('')}</div></div></div><div class='row sp' style='margin-top:10px'><b>Ранг связи ${rk}${rk>=10?' · MAX':''}</b><span class='mu'>код от ${new Date(f.u).toLocaleDateString('ru-RU')}</span></div><div class='bar'><i style='width:${pc}%;background:var(--ac)'></i></div><div class='row' style='margin-top:10px'><button onclick="bond(${i},'t')">${f.ld==day()?'✔ ':''}Тренировались вместе</button><button class='g' onclick="bond(${i},'s')">${f.ls==day()?'✔ ':''}Поддержал</button><button class='g' onclick="rmF(${i})">${RMI===i?'Точно удалить?':'Удалить'}</button></div></div>`}).join(''):`<div class='c mu'>Пока нет конфидантов. Обменяйтесь кодами героя: совместные тренировки и поддержка поднимают ранг связи и Харизму.</div>`)}
 const DW={m:['Ужасно','Плохо','Нормально','Хорошо','Отлично'],e:['Пусто','Мало','Средне','Много','Через край'],s:['Ужасно','Плохо','Нормально','Хорошо','Отлично']},DT={m:'Настроение',e:'Энергия',s:'Как спал'};let D=null;
 function dInit(){if(!D||D.d!=day()){const e=(S.di||{})[day()]||{};D={d:day(),m:e.m||0,e:e.e||0,s:e.s||0,t:e.t||''}}}
 function dSet(k,v){const t=$('#dt');if(t)D.t=t.value;D[k]=v;r()}
@@ -1139,7 +1182,7 @@ ${invCard()}
 <div class='c mu' style='text-align:center'>Personality: Hero · версия 1.2<br>Прокачивай себя по-настоящему.</div>`}
 // меню под аватаром
 const HM=[['shop','bag','Магазин',()=>'🪙 '+S.coins],['personas','mask','Персоны',()=>unl().length+' из '+PERS.length],['bonds','heart','Конфиданты',()=>{const n=(S.fr||[]).length;return n?n+' в связи':'добавь друга'}],['diary','pen','Дневник',()=>(S.di||{})[day()]?'запись есть':'запиши день'],['settings','gear','Настройки',()=>'тема, звук, данные']];
-const heroMenu=()=>`<div class='hmn'>${HM.map(([k,i,n,f],j)=>`<button class='hmi' style='--o:${[0,16,6,22,10,18][j]}px' onclick="sub('${k}');scrollTo(0,0)"><span class='hmic'>${ic(i)}</span><b>${n}</b><small>${f()}</small></button>`).join('')}</div>`;
+const heroMenu=()=>`<div class='hmn'>${HM.map(([k,i,n,f],j)=>`<button class='hmi' style='--o:${[0,16,6,22,10,18][j%6]}px' onclick="sub('${k}');scrollTo(0,0)"><span class='hmic'>${ic(i)}</span><b>${n}</b><small>${f()}</small></button>`).join('')}</div>`;
 {const _v=view1;view1=function(){const c=cur();if(S.tab=='hero'&&c=='shop')return shopView();if(S.tab=='hero'&&c=='settings')return setView();let h=_v();if(S.tab!='hero'||c!='hero')return h;const i=h.indexOf('<h2>Магазин</h2>');if(i>=0)h=h.slice(0,i);const sc=statsCard(),j=h.lastIndexOf(sc);h=j>=0?h.slice(0,j)+heroMenu()+h.slice(j):h+heroMenu();return h.replace(/(Ранг · [^<]*<\/div>)/,`$1<div class='htt'>${esc((S.pf||{}).nm||'Герой')} · «${ttlNow()}»</div>`)}}
 {const _w=view;view=function(){let h;if(S.tab=='hero'){const c=cur();h=calw()+(c=='hero'?'':`<button class='hbk' onclick="sub('hero');scrollTo(0,0)">‹ Герой</button>`)+view1()}else h=_w();return h.replace("<div class='cal'>",`<div class='cal'><button class='cgr' onclick="openSet()" aria-label='Настройки'>${ic('gear')}</button>`)}}
 
@@ -1393,6 +1436,271 @@ await B.startNotifications({deviceId:d.deviceId,service:HRS,characteristic:HRM})
 bgPick=function(){const wo=$('#wo');if(wo&&wo.style.display!='none')return (S.pb||S.ppb)?'boss':'battle';if(document.querySelector('.res .smi'))return 'morning';if(S.tab=='hero'&&cur()=='diary')return 'night';return 'main'};
 setInterval(()=>{for(const k in BG.fail){if(BG.fail[k]&&Date.now()-(BG.failT||0)>3e4)delete BG.fail[k]}},3e4);
 {const _s=bgSwitch;bgSwitch=async function(n){await _s(n);if(BG.fail[n])BG.failT=Date.now()}}
+
+// ===== block29: Health Connect с диагностикой и тайм-аутами =====
+const HCD={};
+const tmo=(p,ms,tag)=>Promise.race([p,new Promise((_,no)=>setTimeout(()=>no(new Error(tag+': нет ответа')),ms))]);
+const HN=()=>plug('HeroNative');
+async function hnInfo(){try{const i=await tmo(HN().info(),3000,'info');HCD.dev=`Android ${i.release} (SDK ${i.sdk}) · ${i.maker} ${i.model} · приложение HC: ${i.hcApp?'есть':'нет'}`;HCD.sdk=i.sdk;HCD.hcApp=i.hcApp}catch(e){HCD.dev='устройство: ?'}}
+syncHealth=async function(manual){if(!NATIVE)return;const H=plug('HealthConnect');if(!H)return manual&&hcHelp('none');HCD.err='';HCD.n='';HCD.perm='';HCD.av='';
+if(manual&&!HCD.dev)await hnInfo();
+let av;try{av=await tmo(H.checkAvailability(),8000,'проверка');HCD.av=av&&av.availability}catch(e){HCD.av='ошибка';HCD.err=String(e&&e.message||e);return manual&&hcHelp('none')}
+if(HCD.av&&HCD.av!=='Available')return manual&&hcHelp(HCD.av);
+let p;try{p=manual?await tmo(H.requestHealthPermissions({read:HC_TYPES,write:[]}),120000,'разрешения'):await tmo(H.checkHealthPermissions({read:HC_TYPES,write:[]}),8000,'разрешения')}catch(e){HCD.err=String(e&&e.message||e);return manual&&hcHelp('perm')}
+const gp=(p&&p.grantedPermissions)||[];HCD.perm=gp.length+'/'+HC_TYPES.length;if(!gp.length)return manual&&hcHelp('perm');
+const now=new Date(),s0=new Date();s0.setHours(0,0,0,0);const o=S.hl[day()]=S.hl[day()]||{};let got=0;const cnt=[];
+const rr=async(type,from)=>{try{const x=(await tmo(H.readRecords({type,timeRangeFilter:{type:'between',startTime:from,endTime:now}}),15000,type)).records||[];cnt.push(type+' '+x.length);return x}catch(e){cnt.push(type+' ошибка');HCD.err=String(e&&e.message||e);return[]}};
+const st=await rr('Steps',s0);if(st.length){o.st=st.reduce((a,x)=>a+(x.count||0),0);got=1}
+const sm=(await rr('HeartRateSeries',new Date(Date.now()-864e5))).flatMap(x=>x.samples||[]);if(sm.length){o.hr=sm[sm.length-1].beatsPerMinute;got=1}
+const wg=await rr('Weight',new Date(Date.now()-30*864e5));if(wg.length){const x=wg[wg.length-1].weight;if(x&&x.value!=null){o.w=+(+x.value).toFixed(1);got=1}}
+HCD.n=cnt.join(', ');S.sync=Date.now();save();r();if(manual){if(got)toast('Данные браслета обновлены');else hcHelp('empty')}};
+hcOpen=async function(){try{const r1=await tmo(HN().openHealthConnect(),4000,'open');return r1}catch(e){}try{await tmo(plug('HealthConnect').openHealthConnectSetting(),3000,'open')}catch(e){toast('Открой Health Connect в настройках телефона: Настройки › Безопасность и конфиденциальность › Health Connect')}};
+async function appSet(){try{await HN().openAppSettings()}catch(e){toast('Открой: Настройки › Приложения › Personality: Hero')}}
+hcHelp=function(k){const sdk=HCD.sdk||0;const why=k=='NotInstalled'?(sdk>=34?'Health Connect не ответил как встроенный сервис Android.':'На телефоне нет приложения Health Connect. Его нужно установить из Google Play.'):k=='NotSupported'?'Этот телефон не поддерживает Health Connect. Вводи шаги и пульс вручную ниже.':k=='perm'?'Hero не получил доступ к данным Health Connect.':k=='empty'?'Доступ есть, но в Health Connect нет шагов и пульса за сегодня. Значит, Mi Fitness их туда пока не передаёт.':k=='none'?'Health Connect не ответил.':'Шаги, пульс и вес приходят с Mi Band через Health Connect. Настрой это один раз:';
+const diag=[HCD.dev,HCD.av&&('HC: '+HCD.av),HCD.perm&&('доступ: '+HCD.perm),HCD.n&&('записи: '+HCD.n),HCD.err&&('ошибка: '+HCD.err)].filter(Boolean).join(' · ');
+phBox('Шаги и пульс с браслета','heart',`<p>${why}</p>${k=='NotSupported'?'':`<ol class='igs'>
+${k=='NotInstalled'&&sdk<34?`<li>Установи <b>Health Connect</b> из Google Play (кнопка ниже откроет страницу).</li>`:''}
+<li>В <b>Mi Fitness</b>: Профиль › Настройки › <b>Синхронизация с облаком</b> — включить. Потом Профиль › <b>Сторонние данные</b> › Health — включить и отметить шаги, пульс, вес.</li>
+<li>Нажми <b>«Открыть Health Connect»</b>, найди <b>Personality: Hero</b> в разрешениях приложений и включи шаги, пульс и вес.</li>
+<li>Открой Mi Fitness, дождись синхронизации браслета, потом вернись сюда и нажми <b>«Обновить с браслета»</b>.</li></ol>
+<button style='width:100%;margin-top:6px' onclick="hcOpen()">Открыть Health Connect</button>
+<button class='g' style='width:100%;margin-top:8px' onclick="syncHealth(1)">Проверить ещё раз</button>`}
+<button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Закрыть</button>${diag?`<div class='mu hdg'>${esc(diag)}</div>`:''}`)};
+if(NATIVE)setTimeout(hnInfo,2500);
+{const _h=btHelp;btHelp=function(t){_h(t);if(NATIVE){const tub=document.querySelector('#acc .tub');if(tub)tub.insertAdjacentHTML('beforeend',`<button class='g' style='width:100%;margin-top:8px' onclick="appSet()">Открыть разрешения Hero</button>`)}}}
+
+// ===== block30: свои дни тренировок, от 1 до 7 в неделю =====
+FD.wd=['Дни тренировок','m',WD];
+{const st=STP.find(x=>x[1].includes('d'));if(st)st[1]=st[1].map(k=>k=='d'?'wd':k)}
+if(!Q.wd)Q.wd=(DY[+Q.d||3]||DY[3]).map(i=>WD[i]);
+const wdIdx=q=>Array.isArray(q.wd)&&q.wd.length?WD.map((d,i)=>q.wd.includes(d)?i:-1).filter(i=>i>=0):null;
+{const _m=mk;mk=function(q){const days=wdIdx(q);if(!days)return _m(q);const n=days.length,w=Array(7).fill(null);
+let seq;if(n==1)seq=[['legs','chest','back','sh','abs']];else{const t=_m({...q,d:Math.min(n,6)}).filter(Boolean);seq=t.slice(0,n);if(n==7)seq.push(['abs','gl','sh'])}
+days.forEach((d,i)=>w[d]=[...seq[i%seq.length]]);return w}}
+{const _w=wn;wn=function(n){coll();const st=STP[Q.step|0];if(n>0&&st&&st[1].includes('wd')&&!(Q.wd||[]).length)return toast('Выбери хотя бы один день');return _w.apply(this,arguments)}}
+{const _f=fin0;fin0=function(){if((Q.wd||[]).length)Q.d=Q.wd.length;return _f.apply(this,arguments)}}
+// выбор дней в любой момент
+const curDays=()=>(S.sch||[]).map((x,i)=>x?WD[i]:null).filter(Boolean);
+let DSel=null;
+function daysEdit(){DSel=curDays();daysBox()}
+function daysBox(){const n=DSel.length;phBox('Дни тренировок','sword',`<p>Отметь дни, когда хочешь тренироваться. Можно хоть каждый день: план сам разложит мышцы так, чтобы они успевали отдыхать.</p>
+<div class='row' style='gap:6px;flex-wrap:wrap'>${WD.map(d=>`<button class='chip ${DSel.includes(d)?'on':''}' onclick="daysTog('${d}')">${d}</button>`).join('')}</div>
+<div class='row' style='gap:6px;margin-top:8px;flex-wrap:wrap'><button class='g' onclick="daysSet(['Пн','Ср','Пт'])">Пн Ср Пт</button><button class='g' onclick="daysSet(['Пн','Вт','Чт','Пт'])">4 дня</button><button class='g' onclick="daysSet(WD.slice(0,5))">Будни</button><button class='g' onclick="daysSet(WD.slice())">Каждый день</button></div>
+<div class='mu' style='margin-top:8px'>${n?`Тренировок в неделю: ${n}.${n==7?' Воскресенье будет лёгким днём: пресс, ягодицы и плечи.':n>=5?' Мышцы чередуются, чтобы успевать восстановиться.':''}`:'Выбери хотя бы один день.'}</div>
+<button style='width:100%;margin-top:10px' onclick="daysSave()">Сохранить</button><button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Отмена</button>`)}
+function daysTog(d){const i=DSel.indexOf(d);i<0?DSel.push(d):DSel.splice(i,1);DSel=WD.filter(x=>DSel.includes(x));daysBox()}
+function daysSet(a){DSel=[...a];daysBox()}
+function daysSave(){if(!DSel.length)return toast('Выбери хотя бы один день');S.pf=S.pf||{};S.pf.wd=[...DSel];S.pf.d=DSel.length;S.sch=mk(S.pf);save();accClose();r();const t=S.sch[wd()];toast(t?'Сегодня тренировка: '+t.map(m=>M[m][0]).join(' + '):'Дни сохранены. Сегодня отдых')}
+{const _b=battle;battle=function(){const h=_b(),a="<div class='c'><div class='row' style='gap:4px;flex-wrap:nowrap'>";return h.includes(a)?h.replace(a,`<div class='c'><div class='row sp' style='margin-bottom:6px;flex-wrap:nowrap'><b>Неделя</b><button class='g' style='padding:4px 10px;font-size:13px' onclick="daysEdit()">Дни тренировок</button></div><div class='row' style='gap:4px;flex-wrap:nowrap;cursor:pointer' onclick="daysEdit()">`):h}}
+const daysCard=()=>S.ob?`<div class='c'><h3>Дни тренировок</h3><div class='mu'>Сейчас: ${curDays().join(', ')||'не выбраны'}.</div><div class='row' style='margin-top:8px'><button onclick="daysEdit()">Изменить</button></div></div>`:'';
+{const _s=setView;setView=function(){const h=_s(),a="<h2>Настройки</h2>";return h.replace(a,a+daysCard())}}
+
+// ===== block31: Полнолуние и отсчёт до цели =====
+const SYN=29.530588853,NM0=Date.UTC(2000,0,6,18,14)/864e5;
+const ldate=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ldAdd=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return ldate(d.getTime())};
+const ldDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const MPH=['Новолуние','Растущий серп','Первая четверть','Растущая луна','Полнолуние','Убывающая луна','Последняя четверть','Убывающий серп'];
+const MBOSS=['Тень Полной Луны','Лунная Жрица','Пожиратель Приливов','Сумеречный Волк','Королева Затмения','Белый Жнец','Призрак Прилива','Владыка Полуночи','Серебряная Химера','Безликая Луна','Вой Полуночи','Хранитель Кратера'];
+function moonInfo(t){t=t||Date.now();const x=t/864e5-NM0,n=Math.floor(x/SYN),age=x-n*SYN;
+let fid=n,fT=(NM0+n*SYN+SYN/2)*864e5,today=ldate(t);if(ldDiff(ldate(fT),today)>1){fid=n+1;fT=(NM0+(n+1)*SYN+SYN/2)*864e5}
+const fd=ldate(fT),dd=ldDiff(today,fd),active=dd<=0&&dd>=-1,done=(S.fmw||[]).includes(fid);
+return {age,ph:Math.floor((age/SYN*8)+.5)%8,fid,fd,days:Math.max(0,dd),active,done,boss:MBOSS[((fid%MBOSS.length)+MBOSS.length)%MBOSS.length]}}
+function moonSvg(age,sz){const r=sz/2-2,c=sz/2,x=Math.cos(2*Math.PI*age/SYN),rx=Math.abs(x)*r,wax=age<SYN/2;
+const lit=wax?`M${c} ${c-r}A${r} ${r} 0 0 1 ${c} ${c+r}A${rx} ${r} 0 0 ${x>0?0:1} ${c} ${c-r}Z`:`M${c} ${c-r}A${r} ${r} 0 0 0 ${c} ${c+r}A${rx} ${r} 0 0 ${x>0?1:0} ${c} ${c-r}Z`;
+return `<svg class='moon' viewBox='0 0 ${sz} ${sz}' width='${sz}' height='${sz}'><circle cx='${c}' cy='${c}' r='${r}' fill='#1b1b2a' stroke='#fff' stroke-width='2'/><path d='${lit}' fill='#f4f1e6'/></svg>`}
+const moonCard=()=>{const m=moonInfo();if(m.active&&!m.done)return `<div class='c moonc on'><div class='row' style='gap:12px;flex-wrap:nowrap'>${moonSvg(m.age,72)}<div style='flex:1;min-width:0'><b class='mt'>ПОЛНОЛУНИЕ</b><div>Явилась <b>${m.boss}</b>. Тяжёлый бой на всё тело, награда +300 XP и 100 монет.</div><div class='mu' style='margin-top:4px'>Бой доступен до конца ${ldDiff(ldate(Date.now()),m.fd)==0?'завтрашнего':'сегодняшнего'} дня.</div></div></div>${S.plan.length&&S.fmb?`<button class='r' style='width:100%;margin-top:10px' onclick="openWo()">Продолжить бой</button>`:`<button class='r' style='width:100%;margin-top:10px' onclick="moonFight()">Принять бой</button>`}</div>`;
+return `<div class='c moonc'><div class='row' style='gap:12px;flex-wrap:nowrap'>${moonSvg(m.age,46)}<div style='flex:1;min-width:0'><b>${MPH[m.ph]}</b><div class='mu'>${m.done&&m.active?'Тень Луны повержена. Следующее полнолуние через месяц.':m.days==1?'Полнолуние завтра: готовься, придёт '+m.boss+'.':'До полнолуния '+m.days+' '+plw(m.days,'день','дня','дней')+'. Придёт '+m.boss+'.'}</div></div></div></div>`};
+function plw(n,a,b,c){n=Math.abs(n)%100;const k=n%10;return n>10&&n<20?c:k==1?a:k>1&&k<5?b:c}
+function moonFight(){const m=moonInfo();if(!m.active||m.done)return toast('Сейчас не полнолуние');if(S.plan.length&&!S.fmb)return toast('Сначала заверши текущий бой');S.sel=['legs','back','chest','sh','abs'];build(0);if(!S.plan.length)return;S.plan.forEach(p=>p.n+=1);S.fmb=m.fid;save();r();setTimeout(openWo,60)}
+{const _f=fin;fin=function(){const fm=S.fmb,tot=S.plan.reduce((a,p)=>a+p.n,0),s=S.plan.reduce((a,p)=>a+p.d,0);_f();if(!fm||!s)return;S.fmb=0;if(s>=tot){(S.fmw=S.fmw||[]).push(fm);S.coins+=100;gain(300);const m=moonInfo();setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${moonSvg(m.age,64)}</div><b>${MBOSS[((fm%MBOSS.length)+MBOSS.length)%MBOSS.length]} повержена</b><div class='mu'>+300 XP · +100 монет</div></div><div class='sf'>Полнолуние</div>`,5200),2600)}save()}}
+{const _w=woR;woR=function(){_w();if(S.fmb){const o=$('#wo');if(o){o.classList.add('moonf');const n=o.querySelector('.wn');if(n)n.textContent=MBOSS[((S.fmb%MBOSS.length)+MBOSS.length)%MBOSS.length]}}else{const o=$('#wo');if(o)o.classList.remove('moonf')}}}
+{const _p=bgPick;bgPick=function(){const wo=$('#wo');if(S.fmb&&wo&&wo.style.display!='none')return 'boss';return _p()}}
+// отсчёт до цели
+const goalsAct=()=>(S.goals||[]).filter(g=>!g.done).sort((a,b)=>a.d<b.d?-1:1);
+function goalTick(){const t=ldate(Date.now());let ch=0;(S.goals||[]).forEach(g=>{if(!g.done&&g.d<t){g.done=1;S.gdone=(S.gdone||0)+1;ch=1}});if(ch)save()}
+const goalChip=()=>{goalTick();const g=goalsAct()[0];if(!g)return S.tab=='train'&&cur()=='train'?`<button class='gch add' onclick="goalEdit()">+ Отсчёт до цели</button>`:'';const n=ldDiff(ldate(Date.now()),g.d);return `<button class='gch' onclick="goalEdit()">${n<=0?`Сегодня: <b>${esc(g.n)}</b>!`:`До «${esc(g.n)}» <b>${n}</b> ${plw(n,'день','дня','дней')}`}</button>`};
+{const _v=view;view=function(){const h=_v(),k=goalChip();if(!k)return h;const m=h.match(/<div class='cx'>[^<]*<\/div><\/div>/);return m?h.slice(0,m.index+m[0].length)+k+h.slice(m.index+m[0].length):k+h}}
+function goalEdit(){const gs=(S.goals||[]).filter(g=>!g.done);phBox('Отсчёт до цели','star',`<p>Отпуск, экзамен, соревнования, день рождения: ближайшая цель видна под часами на каждом экране.</p>${gs.map(g=>{const n=ldDiff(ldate(Date.now()),g.d);return `<div class='c row sp' style='margin:6px 0;flex-wrap:nowrap'><div><b>${esc(g.n)}</b><div class='mu'>${new Date(g.d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})} · ${n<=0?'сегодня':'через '+n+' '+plw(n,'день','дня','дней')}</div></div><button class='g' onclick="goalDel('${g.id}')">Убрать</button></div>`}).join('')}
+${gs.length<3?`<input id='gnm' maxlength='40' placeholder='Название, например «Отпуск»' style='width:100%;margin-top:8px'><input id='gdt' type='date' min='${ldAdd(ldate(Date.now()),1)}' value='${ldAdd(ldate(Date.now()),30)}' style='width:100%;margin-top:8px'><button style='width:100%;margin-top:8px' onclick="goalAdd()">Добавить цель</button>`:`<div class='mu'>Можно держать до трёх целей.</div>`}
+<button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Готово</button>`)}
+function goalAdd(){const n=($('#gnm').value||'').trim(),d=$('#gdt').value;if(!n)return toast('Назови цель');if(!d||d<=ldate(Date.now()))return toast('Выбери дату в будущем');(S.goals=S.goals||[]).push({id:Math.random().toString(36).slice(2,8),n:n.slice(0,40),d});save();goalEdit();r()}
+function goalDel(id){S.goals=(S.goals||[]).filter(g=>g.id!=id);save();goalEdit();r()}
+{const _v=view1;view1=function(){let h=_v();if(S.tab=='train'&&cur()=='train'){const k=moonCard(),a=h.indexOf("<div class='c'>");if(a>=0)h=h.slice(0,a)+k+h.slice(a)}return h}}
+// ===== block32: личные рекорды =====
+const isSec=e=>/сек/.test(e);
+const tgtR=p=>isSec(p.e)?+((p.e.match(/(\d+) сек/)||[0,45])[1]):+(String(p.r||'').match(/\d+/)||[10])[0];
+W.inp=W.inp||{};
+function prInp(p){const k=p.e,v=W.inp[k]||(W.inp[k]={r:tgtR(p),w:(S.lw||{})[k]||''});const b=(S.pr||{})[k];
+return `<div class='c prin'><div class='row' style='gap:8px;flex-wrap:nowrap'><label style='flex:1'><span class='mu'>${isSec(k)?'Секунд':'Повторов'}</span><input id='wrp' type='number' inputmode='numeric' min='0' value='${v.r}' oninput="W.inp[S.plan[W.i].e].r=this.value"></label>${isSec(k)?'':`<label style='flex:1'><span class='mu'>Вес, кг</span><input id='wwt' type='number' inputmode='decimal' min='0' step='0.5' placeholder='свой вес' value='${v.w}' oninput="W.inp[S.plan[W.i].e].w=this.value"></label>`}</div><div class='mu' style='margin-top:4px'>${b?'Рекорд: '+prTxt(k,b):'Первый подход станет точкой отсчёта для рекордов.'}</div></div>`}
+const prTxt=(e,b)=>isSec(e)?b.r+' сек':(b.w?b.w+' кг × '+b.r:b.r+' повт.');
+function prLog(e,r,w){S.pr=S.pr||{};S.prh=S.prh||{};w=+w||0;r=+r||0;if(r<=0)return;if(w>0)(S.lw=S.lw||{})[e]=w;
+S.prb=S.prb||{};if(!S.prb[e]||S.prb[e].t!=day())S.prb[e]={t:day(),b:S.pr[e]?{...S.pr[e]}:null};const pb=S.prb[e].b,b=S.pr[e],better=(x)=>w>0?(w>x.w||(w==x.w&&r>x.r)):(!x.w&&r>x.r);if(!b||better(b))S.pr[e]={w,r,d:day()};
+let up=false;if(pb&&better(pb)&&S.prb[e].f!=day()){S.prb[e].f=day();up=true}
+const h=S.prh[e]=S.prh[e]||[],t=h[h.length-1];if(t&&t[0]==day()){if(w>t[1]||(w==t[1]&&r>t[2])){t[1]=w;t[2]=r}}else{h.push([day(),w,r]);if(h.length>40)h.shift()}
+if(up){S.prc=(S.prc||0)+1;(S.prw=S.prw||{})[wk()]=((S.prw||{})[wk()]||0)+1;gain(25);try{sfx('rank')}catch(x){}setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${ic('star')}</div><b>НОВЫЙ РЕКОРД</b><div class='mu'>${esc(e)}: ${prTxt(e,S.pr[e])} · +25 XP</div></div><div class='sf'>Личный рекорд</div>`,3400),150)}}
+{const _s=woSet;woSet=function(){const p=S.plan[W.i];if(p&&p.d<p.n){const rv=+(($('#wrp')||{}).value||0),wv=+(($('#wwt')||{}).value||0);if(rv>0)prLog(p.e,rv,wv)}return _s.apply(this,arguments)}}
+{const _w=woR;woR=function(){_w();const o=$('#wo'),g=o&&o.querySelector('.wgo'),p=S.plan[W.i];if(g&&p&&p.d<p.n)g.insertAdjacentHTML('beforebegin',px(prInp(p)))}}
+function spark(a,w,h){if(a.length<2)return '';const mn=Math.min(...a),mx=Math.max(...a),sp=mx-mn||1;const pts=a.map((v,i)=>[(i/(a.length-1))*(w-6)+3,h-3-((v-mn)/sp)*(h-6)]);return `<svg width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><polyline points='${pts.map(p=>p.join(',')).join(' ')}' fill='none' stroke='var(--ac)' stroke-width='3' stroke-linejoin='round'/><circle cx='${pts[pts.length-1][0]}' cy='${pts[pts.length-1][1]}' r='4' fill='#000' stroke='#fff' stroke-width='2'/></svg>`}
+function recView(){const ks=Object.keys(S.pr||{}).sort((a,b)=>(S.pr[b].d||'')<(S.pr[a].d||'')?-1:1);return `<h2>Рекорды</h2><div class='c'><div class='mu'>На экране боя вписывай повторы и вес перед «Подход выполнен». Как только побьёшь свой лучший результат, появится «Новый рекорд» и +25 XP.</div><div class='row sp' style='margin-top:8px'><b>Рекордов побито: ${S.prc||0}</b><span class='mu'>за эту неделю: ${(S.prw||{})[wk()]||0}</span></div></div>`+(ks.length?ks.map(k=>{const b=S.pr[k],h=(S.prh||{})[k]||[],a=b.w?h.filter(x=>x[1]>0).map(x=>x[1]*(1+x[2]/30)):h.map(x=>x[2]);return `<div class='c'><div class='row sp' style='flex-wrap:nowrap;gap:10px'><div style='min-width:0'><b>${esc(k)}</b><div class='mu'>Лучшее: <b style='color:#000'>${prTxt(k,b)}</b> · ${new Date(b.d+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</div></div>${spark(a.slice(-12),96,40)}</div></div>`}).join(''):`<div class='c mu'>Пока пусто. Начни бой, впиши повторы и вес — здесь появятся твои лучшие результаты и график роста.</div>`)}
+// ===== block33: трофеи и воскресный отчёт недели =====
+{const _g=gain;gain=function(xp){if(S.ob){(S.xpd=S.xpd||{})[day()]=((S.xpd||{})[day()]||0)+(+xp||0)}return _g.apply(this,arguments)}}
+const qStreak=()=>{let n=0;for(let i=0;i<400;i++){const d=day(i);if(((S.qd||{})[d]||[]).length)n++;else if(i>0)break}return n};
+const woStreak=()=>{const ds=new Set((S.log||[]).map(l=>l.d));let n=0;for(let i=0;i<400;i++){if(ds.has(day(i)))n++;else if(i>0)break}return n};
+const stepsMax=()=>Math.max(0,...Object.values(S.hl||{}).map(h=>+(h&&h.st)||0));
+const bondMax=()=>Math.max(0,...(S.fr||[]).map(f=>{try{return brank(f.b)}catch(e){return 0}}));
+// [id, значок, название, описание, [текущее, цель], монеты]
+const TRO=[
+['w1','sword','Первая кровь','Проведи первую тренировку',()=>[(S.log||[]).length,1],20],
+['w10','sword','Закалка','10 тренировок',()=>[(S.log||[]).length,10],40],
+['w50','sword','Ветеран','50 тренировок',()=>[(S.log||[]).length,50],100],
+['w100','sword','Сотня','100 тренировок',()=>[(S.log||[]).length,100],200],
+['ws7','spark','Неудержимый','Тренировки 7 дней подряд',()=>[woStreak(),7],120],
+['b1','skull','Убийца боссов','Победи босса недели',()=>[S.bk||0,1],50],
+['b10','skull','Гроза боссов','Победи 10 боссов недели',()=>[S.bk||0,10],150],
+['m1','moon','Лунный охотник','Победи Тень Полнолуния',()=>[(S.fmw||[]).length,1],80],
+['m3','moon','Повелитель ночи','Победи 3 Тени Полнолуния',()=>[(S.fmw||[]).length,3],200],
+['pal','crown','Похититель сокровищ','Пройди дворец месяца',()=>[(S.trs||[]).length,1],100],
+['q50','scroll','Наёмник','Выполни 50 заказов',()=>[qTot(),50],60],
+['q7','scroll','Каждый день в деле','Заказы 7 дней подряд',()=>[qStreak(),7],60],
+['h7','shield','Первая неделя','7 дней без вредной привычки',()=>[hMax(),7],40],
+['h30','shield','Месяц свободы','30 дней без вредной привычки',()=>[hMax(),30],120],
+['h100','shield','Сто дней','100 дней без вредной привычки',()=>[hMax(),100],300],
+['pr1','star','Новый уровень','Побей свой первый рекорд',()=>[S.prc||0,1],30],
+['pr10','star','Рекордсмен','10 личных рекордов',()=>[S.prc||0,10],100],
+['rc','arm','Воин','Достигни ранга C',()=>[ri(),2],50],
+['ra','arm','Мастер','Достигни ранга A',()=>[ri(),4],150],
+['rs','arm','Легенда','Достигни ранга S',()=>[ri(),5],300],
+['st10','steps','Десять тысяч','10 000 шагов за день',()=>[stepsMax(),10000],40],
+['d7','pen','Летописец','7 записей в дневнике',()=>[Object.keys(S.di||{}).length,7],30],
+['d30','pen','Хроника','30 записей в дневнике',()=>[Object.keys(S.di||{}).length,30],100],
+['f1','heart','Не один','Добавь первого конфиданта',()=>[(S.fr||[]).length,1],30],
+['f5','heart','Узы','Ранг связи 5 с конфидантом',()=>[bondMax(),5],100],
+['ch1','heart','Дуэлянт','Выиграй вызов у друга',()=>[S.chw||0,1],80],
+['p5','mask','Пробуждение','Открой 5 персон',()=>{try{return [unl().length,5]}catch(e){return[0,5]}},100],
+['g1','star','Дождался','Доживи до своей цели',()=>[S.gdone||0,1],50],
+['rp4','book','Разбор полётов','Прочитай 4 отчёта недели',()=>[Object.keys(S.wrs||{}).filter(k=>(S.wrs[k]||{}).seen).length,4],60],
+['se1','sun','Дух сезона','Выполни задание сезонного события',()=>[(S.sev||[]).length,1],100]];
+const troOk=t=>{const[c,g]=t[4]();return c>=g};
+let TRQ=[],TRB=0;
+function trCheck(){if(!S.ob)return;const first=!S.tro;S.tro=S.tro||{};const nw=TRO.filter(t=>!S.tro[t[0]]&&troOk(t));if(!nw.length){if(first)save();return}
+let c=0;nw.forEach(t=>{S.tro[t[0]]=day();S.coins+=t[5];c+=t[5]});save();
+if(first){setTimeout(()=>toast('Трофеи за прошлые подвиги: '+nw.length+' · +'+c+' монет'),3800);return}
+TRQ.push(...nw);trShow()}
+function trShow(){if(TRB||!TRQ.length)return;TRB=1;const t=TRQ.shift();try{sfx('quest')}catch(e){}scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${ic(t[1])}</div><b>ТРОФЕЙ: ${t[2]}</b><div class='mu'>${t[3]} · +${t[5]} монет</div></div><div class='sf'>Трофей получен</div>`,4200);setTimeout(()=>{TRB=0;trShow()},4500)}
+{const _r=r;r=function(){_r.apply(this,arguments);clearTimeout(r._tc);r._tc=setTimeout(()=>{try{trCheck();wrCheck()}catch(e){}},400)}}
+function troView(){const n=Object.keys(S.tro||{}).length;return `<h2>Трофеи</h2><div class='c'><div class='row sp'><b>Собрано: ${n} из ${TRO.length}</b><span class='mu'>за трофей дают монеты</span></div><div class='bar' style='margin-top:6px'><i style='width:${n/TRO.length*100}%;background:var(--ac)'></i></div></div><div class='trg'>`+TRO.map(t=>{const got=(S.tro||{})[t[0]],[c,g]=t[4](),pc=Math.min(100,Math.round(c/g*100));return `<div class='trc ${got?'on':''}'><span class='hmic'>${ic(t[1])}</span><b>${t[2]}</b><small>${t[3]}</small>${got?`<small class='trd'>${new Date(got+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} · +${t[5]}</small>`:`<div class='bar'><i style='width:${pc}%;background:var(--ac)'></i></div><small>${Math.min(c,g)>=1000?Math.min(c,g).toLocaleString('ru-RU'):Math.min(c,g)} / ${g>=1000?g.toLocaleString('ru-RU'):g}</small>`}</div>`}).join('')+`</div>`}
+// отчёт недели
+const wkDays=w=>[...Array(7)].map((_,i)=>{const d=new Date(w+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+i);return d.toISOString().slice(0,10)});
+const wkOf=d=>{const x=new Date(d+'T00:00:00Z'),k=(x.getUTCDay()+6)%7;x.setUTCDate(x.getUTCDate()-k);return x.toISOString().slice(0,10)};
+function wrMake(w){const D=wkDays(w),L=(S.log||[]).filter(l=>D.includes(l.d)),plan=(S.sch||[]).filter(Boolean).length,byd={};L.forEach(l=>byd[l.d]=(byd[l.d]||0)+l.s);
+const best=Object.keys(byd).sort((a,b)=>byd[b]-byd[a])[0],di=D.map(d=>(S.di||{})[d]).filter(Boolean),mood=di.length?di.reduce((a,x)=>a+x.m,0)/di.length:0;
+const o={w,wo:new Set(L.map(l=>l.d)).size,plan,sets:L.reduce((a,l)=>a+l.s,0),xp:D.reduce((a,d)=>a+((S.xpd||{})[d]||0),0),q:D.reduce((a,d)=>a+((S.qd||{})[d]||[]).length,0),pr:(S.prw||{})[w]||0,st:D.reduce((a,d)=>a+(+((S.hl||{})[d]||{}).st||0),0),di:di.length,mood:+mood.toFixed(1),best:best||'',bests:best?byd[best]:0,tro:Object.values(S.tro||{}).filter(d=>D.includes(d)).length};
+const k=o.plan?o.wo/o.plan:0;o.g=k>=1?'S':k>=.8?'A':k>=.6?'B':k>=.3?'C':o.wo?'D':'E';
+const tips=[];if(!o.wo)tips.push('Неделя без боёв. Начни с одной короткой тренировки в понедельник: 20 минут хватит, чтобы снова втянуться.');else if(o.wo<o.plan)tips.push(`Ты провёл ${o.wo} из ${o.plan} тренировок. Если дни не подходят, поменяй их во вкладке «Бой» — лучше меньше, но стабильно.`);else tips.push('План недели выполнен полностью. На следующей неделе попробуй добавить по повтору в каждом подходе.');
+if(o.pr)tips.push('Новые рекорды — ты растёшь. Прибавляй вес понемногу: 2,5 кг в неделю — хороший темп.');if(o.di&&o.mood&&o.mood<=2.5)tips.push('Настроение было низким. Больше сна и прогулок, а тренировки пусть будут полегче.');if(!o.q)tips.push('Загляни на доску заказов: маленькие дела каждый день дают опыт и монеты.');
+o.tip=tips.slice(0,2).join(' ');return o}
+function wrDue(){const d=new Date(),cw=wk();if(d.getDay()==0&&d.getHours()>=18)return cw;const pw=wkOf(day(7));return pw}
+function wrCheck(){if(!S.ob||$('#acc')||document.querySelector('.scn,.res,#tut'))return;const wo=$('#wo');if(wo&&wo.style.display!='none')return;if(!S.wr0){S.wr0=wk();save()}const w=wrDue();if(!w||w<S.wr0||((S.wrs||{})[w]||{}).seen)return;
+const D=wkDays(w);if(!(S.log||[]).some(l=>D.includes(l.d))&&!Object.keys(S.qd||{}).some(d=>D.includes(d)&&(S.qd[d]||[]).length))return;wrOpen(w,1)}
+function wrOpen(w,auto){S.wrs=S.wrs||{};const o=S.wrs[w]&&S.wrs[w].seen?S.wrs[w]:wrMake(w);const firstSeen=!(S.wrs[w]&&S.wrs[w].seen);o.seen=1;S.wrs[w]=o;if(firstSeen){gain(30)}save();
+const D=wkDays(w),f=x=>new Date(x+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}),row=(a,b)=>`<div class='row sp wrr'><span>${a}</span><b>${b}</b></div>`;
+phBox('Итоги недели','scroll',`<div class='mu'>${f(D[0])} — ${f(D[6])}</div><div class='wrg'>${o.g}</div>${row('Тренировки',o.wo+' из '+o.plan)}${row('Подходы',o.sets)}${o.xp?row('Опыт','+'+o.xp+' XP'):''}${row('Заказы',o.q)}${row('Рекорды',o.pr)}${o.st?row('Шаги',o.st.toLocaleString('ru-RU')):''}${o.di?row('Записи в дневнике',o.di+(o.mood?' · настроение '+o.mood+'/5':'')):''}${o.best?row('Лучший день',f(o.best)+' · '+o.bests+' подх.'):''}${o.tro?row('Новые трофеи',o.tro):''}
+<div class='c wrt' style='margin-top:10px'><b>Сенсей:</b> ${o.tip}</div>${firstSeen?`<div class='mu' style='margin-top:6px'>За разбор недели +30 XP.</div>`:''}<button style='width:100%;margin-top:10px' onclick="accClose();r()">Понятно</button>`)}
+function wrView(){const ks=Object.keys(S.wrs||{}).sort().reverse(),cw=wk();return `<h2>Отчёты недели</h2><div class='c'><div class='mu'>Каждое воскресенье после 18:00 сенсей подводит итоги: тренировки, опыт, рекорды, заказы и совет на следующую неделю.</div><button class='g' style='margin-top:8px' onclick="wrPeek()">Текущая неделя сейчас</button></div>`+(ks.length?ks.map(k=>{const o=S.wrs[k];return `<button class='c wri' onclick="wrOpen('${k}')"><span class='wrg sm'>${o.g}</span><div style='text-align:left'><b>${new Date(k+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'})}</b><div class='mu'>тренировок ${o.wo} из ${o.plan} · ${o.xp?'+'+o.xp+' XP':'опыт не считался'}</div></div></button>`}).join(''):`<div class='c mu'>Первый отчёт появится в воскресенье вечером.</div>`)}
+function wrPeek(){const o=wrMake(wk()),row=(a,b)=>`<div class='row sp wrr'><span>${a}</span><b>${b}</b></div>`;phBox('Неделя пока','scroll',`<div class='mu'>Неделя ещё идёт. Полный отчёт придёт в воскресенье после 18:00.</div>${row('Тренировки',o.wo+' из '+o.plan)}${row('Подходы',o.sets)}${o.xp?row('Опыт','+'+o.xp+' XP'):''}${row('Заказы',o.q)}${row('Рекорды',o.pr)}<button style='width:100%;margin-top:10px' onclick="accClose()">Закрыть</button>`)}
+// ===== block34: живые карточки друзей, рейтинг недели и вызовы =====
+const CHK={w:['Тренировки','тренировок','больше дней с тренировкой'],s:['Подходы','подходов','больше подходов'],st:['Шаги','шагов','больше шагов'],q:['Заказы','заказов','больше выполненных заказов']};
+function wstat(w){const D=wkDays(w),L=(S.log||[]).filter(l=>D.includes(l.d));return {w:new Set(L.map(l=>l.d)).size,s:L.reduce((a,l)=>a+l.s,0),st:D.reduce((a,d)=>a+(+((S.hl||{})[d]||{}).st||0),0),q:D.reduce((a,d)=>a+((S.qd||{})[d]||[]).length,0)}}
+const prevWk=(w,n)=>{const d=new Date(w+'T00:00:00Z');d.setUTCDate(d.getUTCDate()-7*n);return d.toISOString().slice(0,10)};
+function myCard(){heroCode();const avs=SHOP.filter(x=>x[1]=='av'),w=wk(),wh={};for(let i=0;i<4;i++){const k=prevWk(w,i);wh[k]=wstat(k)}
+return {v:2,n:String((S.pf||{}).nm||'Герой').slice(0,24),r:RK[ri()][0],x:S.xp,s:STS.map(([k])=>Math.round((S.stx||{})[k]||0)),a:Math.max(0,avs.findIndex(x=>x[0]==S.av)),c:(SHOP.find(x=>x[0]==S.au)||[])[2]||'#e5171f',xw:wkDays(w).reduce((a,d)=>a+((S.xpd||{})[d]||0),0),tr:Object.keys(S.tro||{}).length,pr:S.prc||0,wh}}
+const FRS={last:'',t:0,ft:0,busy:0,ch:[],cht:0};
+async function frPush(force){if(!SY.a||!sbOk()||inFrame)return;const c=myCard(),j=JSON.stringify(c);if(!force&&j==FRS.last&&Date.now()-FRS.t<6e5)return;
+for(let k=0;k<2;k++){try{await sbReq('/rest/v1/profiles?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:SY.a.uid,code:S.hid,card:c,updated_at:new Date().toISOString()})});FRS.last=j;FRS.t=Date.now();return}catch(e){if(e.status==409&&k==0){S.hid=Math.random().toString(36).slice(2,10);save();continue}return}}}
+async function frCards(codes){if(!SY.a||!sbOk()||!codes.length)return [];try{return (await sbReq('/rest/v1/rpc/hero_cards',{method:'POST',body:JSON.stringify({codes})}))||[]}catch(e){return []}}
+async function frFetch(force){if(FRS.busy||!SY.a||!sbOk()||inFrame)return;if(!force&&Date.now()-FRS.ft<6e4)return;FRS.busy=1;FRS.ft=Date.now();
+try{await frPush();const fr=S.fr||[],rows=await frCards(fr.map(f=>f.i));let ch=0;rows.forEach(x=>{const f=fr.find(f=>f.i==x.code),c=x.card||{};if(!f)return;Object.assign(f,{n:String(c.n||f.n).slice(0,24),r:String(c.r||f.r).slice(0,2),x:+c.x||0,s:Array.isArray(c.s)?c.s.slice(0,6).map(n=>+n||0):f.s,a:Math.min(40,Math.max(0,c.a|0)),c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:f.c,u:Date.parse(x.updated_at)||f.u,xw:+c.xw||0,tr:+c.tr||0,pr:+c.pr||0,wh:c.wh||{},live:1});ch=1});
+await chLoad();if(ch)save();if(S.tab=='hero'&&cur()=='bonds')r()}finally{FRS.busy=0}}
+{const _p=syPush;syPush=async function(){await _p.apply(this,arguments);frPush()}}
+setTimeout(()=>frFetch(1),4000);setInterval(()=>{if(!document.hidden)frFetch()},3e5);
+// добавить друга по короткому коду
+{const _a=addFriend;addFriend=async function(){const v=(($('#fc')||{}).value||'').trim();if(/^PH-/i.test(v)||v.length>20)return _a();if(!/^[a-z0-9]{4,16}$/i.test(v))return toast('Вставь код друга');
+if(!SY.a)return toast('Чтобы добавить по короткому коду, войди в аккаунт в настройках');heroCode();if(v.toLowerCase()==S.hid)return toast('Это твой собственный код');
+const rows=await frCards([v.toLowerCase()]);if(!rows.length)return toast('Такого кода нет. Друг должен войти в аккаунт в своём Hero');const x=rows[0],c=x.card||{};S.fr=S.fr||[];if(S.fr.find(f=>f.i==x.code))return toast('Уже в конфидантах');
+S.fr.push({i:x.code,n:String(c.n||'Герой').slice(0,24),r:String(c.r||'E').slice(0,2),x:+c.x||0,s:Array.isArray(c.s)?c.s.slice(0,6).map(n=>+n||0):[0,0,0,0,0,0],a:Math.min(40,Math.max(0,c.a|0)),c:/^#[0-9a-f]{6}$/i.test(c.c)?c.c:'#e5171f',u:Date.parse(x.updated_at)||Date.now(),b:0,ld:'',ls:'',xw:+c.xw||0,tr:+c.tr||0,pr:+c.pr||0,wh:c.wh||{},live:1});
+toast(S.fr[S.fr.length-1].n+' теперь твой конфидант');sUp({cha:2});save();r()}}
+// вызовы
+async function chLoad(){if(!SY.a||!sbOk())return;try{FRS.ch=(await sbReq('/rest/v1/challenges?select=*&order=created_at.desc&limit=30'))||[];FRS.cht=Date.now();chSettle()}catch(e){}}
+const chWeek=()=>{const d=new Date();return d.getDay()==0?wkOf(day(-1)):wk()};
+function chOpp(c){return c.from_code==S.hid?c.to_code:c.from_code}
+function chScore(c){const f=(S.fr||[]).find(f=>f.i==chOpp(c)),me=wstat(c.week)[c.kind]||0,op=f&&f.wh&&f.wh[c.week]?(+f.wh[c.week][c.kind]||0):null;return {me,op,f}}
+function chSettle(){S.chs=S.chs||{};let ch=0;FRS.ch.filter(c=>c.status=='accepted'&&c.week<wk()&&!S.chs[c.id]).forEach(c=>{const{me,op,f}=chScore(c);if(op==null)return;const res=me>op?'win':me<op?'lose':'tie';S.chs[c.id]=res;ch=1;
+if(res=='win'){S.coins+=c.stake;S.chw=(S.chw||0)+1;gain(40);setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${ic('crown')}</div><b>Вызов выигран</b><div class='mu'>${esc(f?f.n:'Друг')}: ${CHK[c.kind][0].toLowerCase()} ${me} : ${op}${c.stake?' · +'+c.stake+' монет':''}</div></div>`,4600),1200)}
+else if(res=='lose'){S.coins=Math.max(0,S.coins-c.stake);toast(`Вызов проигран: ${me} : ${op}${c.stake?' · −'+c.stake+' монет':''}`)}else toast('Вызов вничью: '+me+' : '+op)});if(ch)save()}
+function chNew(i){const f=(S.fr||[])[i];if(!f)return;if(!SY.a)return toast('Вызовы работают через аккаунт: войди в настройках');if(!f.live)return toast(f.n+' ещё не вошёл в аккаунт. Попроси его войти в Hero и прислать короткий код');
+window._chf=i;window._chk=window._chk||'w';window._chs=window._chs||25;chBox()}
+function chBox(){const f=S.fr[window._chf],w=chWeek();phBox('Вызов: '+f.n,'sword',`<p>Кто за неделю наберёт ${CHK[window._chk][2]}. Неделя: с ${new Date(w+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} по воскресенье.</p>
+<div class='row' style='gap:6px;flex-wrap:wrap'>${Object.keys(CHK).map(k=>`<button class='chip ${window._chk==k?'on':''}' onclick="window._chk='${k}';chBox()">${CHK[k][0]}</button>`).join('')}</div>
+<div class='mu' style='margin-top:10px'>Ставка: победитель забирает монеты</div><div class='row' style='gap:6px;flex-wrap:wrap;margin-top:4px'>${[0,25,50,100].map(n=>`<button class='chip ${window._chs==n?'on':''}' onclick="window._chs=${n};chBox()">${n?n+' монет':'Без ставки'}</button>`).join('')}</div>
+<button class='r' style='width:100%;margin-top:12px' onclick="chSend()">Бросить вызов</button><button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Отмена</button>`)}
+async function chSend(){const f=S.fr[window._chf],st=window._chs;if(st>S.coins)return toast('Не хватает монет на такую ставку');try{await sbReq('/rest/v1/rpc/challenge_send',{method:'POST',body:JSON.stringify({p_to_code:f.i,p_kind:window._chk,p_stake:st,p_week:chWeek()})});accClose();toast('Вызов отправлен: '+f.n);await chLoad();r()}catch(e){const m=String(e.message||'');toast(/not_found/.test(m)?'Друг ещё не вошёл в аккаунт':/no_profile/.test(m)?'Открой Hero ещё раз через минуту: карточка героя ещё не загрузилась':/too_many/.test(m)?'Слишком много вызовов за день':'Не удалось отправить вызов: '+accErr(e))}}
+async function chAns(id,ok){const c=FRS.ch.find(c=>c.id==id);if(ok&&c&&c.stake>S.coins)return toast('Не хватает монет, чтобы принять такую ставку');try{await sbReq('/rest/v1/rpc/challenge_answer',{method:'POST',body:JSON.stringify({p_id:id,p_ok:!!ok})});toast(ok?'Вызов принят. Посмотрим, кто кого!':'Вызов отклонён');await chLoad();r()}catch(e){toast('Не удалось ответить: '+accErr(e))}}
+function chCard(){const L=FRS.ch.filter(c=>c.status!='declined'&&c.week>=prevWk(wk(),1));if(!SY.a)return '';const nm=code=>{const f=(S.fr||[]).find(f=>f.i==code);return f?esc(f.n):'друг'};
+return `<div class='c'><h3>Вызовы</h3>${L.length?L.map(c=>{const mine=c.from_code==S.hid,op=chOpp(c),{me,op:os}=chScore(c),k=CHK[c.kind],res=(S.chs||{})[c.id],st=c.stake?` · ставка ${c.stake}`:'';
+if(c.status=='pending')return mine?`<div class='chr'><b>${nm(op)}</b><div class='mu'>${k[0]} · ждёт ответа${st}</div></div>`:`<div class='chr'><b>${nm(op)} бросает вызов</b><div class='mu'>${k[0]} за неделю${st}</div><div class='row' style='margin-top:6px'><button onclick="chAns('${c.id}',1)">Принять</button><button class='g' onclick="chAns('${c.id}',0)">Отказаться</button></div></div>`;
+return `<div class='chr'><div class='row sp'><b>Ты ${me} : ${os==null?'?':os} ${nm(op)}</b><span class='mu'>${res?{win:'победа',lose:'поражение',tie:'ничья'}[res]:c.week<wk()?'подводим итог':'идёт'}</span></div><div class='mu'>${k[0]}${st}</div></div>`}).join(''):`<div class='mu'>Нажми «Вызов» у друга: кто за неделю сделает больше тренировок, подходов, шагов или заказов.</div>`}</div>`}
+function frBoard(){const fr=(S.fr||[]).filter(f=>f.live);if(!fr.length)return '';const w=wk(),me={n:'Ты',a:Math.max(0,SHOP.filter(x=>x[1]=='av').findIndex(x=>x[0]==S.av)),c:(SHOP.find(x=>x[0]==S.au)||[])[2]||'#e5171f',wk:wstat(w).w,xw:wkDays(w).reduce((a,d)=>a+((S.xpd||{})[d]||0),0),me:1};
+const L=[me,...fr.map(f=>({n:f.n,a:f.a,c:f.c,wk:f.wh&&f.wh[w]?+f.wh[w].w||0:0,xw:+f.xw||0}))].sort((a,b)=>b.wk-a.wk||b.xw-a.xw);
+return `<div class='c'><h3>Неделя друзей</h3>${L.map((x,i)=>`<div class='row lbr ${x.me?'me':''}' style='flex-wrap:nowrap;gap:10px'><b class='lbn'>${i+1}</b><div class='sa' style='--au:${x.c};width:40px;height:40px;flex:none'>${heroArt(x.a)}</div><b style='flex:1;min-width:0'>${esc(x.n)}</b><span class='mu'>${x.wk} трен. · ${x.xw} XP</span></div>`).join('')}</div>`}
+{const _b=bondsView;bondsView=function(){if(SY.a)setTimeout(()=>frFetch(),50);let h=_b();const code=SY.a?`<div class='c'><h3>Короткий код</h3><div class='row sp' style='flex-wrap:nowrap'><b class='scode'>${esc(heroCode()&&S.hid)}</b><button class='g' onclick="navigator.clipboard&&navigator.clipboard.writeText(S.hid).then(()=>toast('Код скопирован'),()=>{})">Копировать</button></div><div class='mu' style='margin-top:6px'>С аккаунтом карточки друзей обновляются сами. Другу хватит этого кода.</div></div>`:`<div class='c'><div class='mu'>Войди в аккаунт в настройках: тогда карточки друзей будут обновляться сами, появятся рейтинг недели и вызовы.</div></div>`;
+h=h.replace('<h2>Конфиданты</h2>','<h2>Конфиданты</h2>'+code+frBoard()+chCard());
+(S.fr||[]).forEach((f,i)=>{h=h.replace(`onclick="rmF(${i})"`,`onclick="chNew(${i})">Вызов</button><button class='g' onclick="rmF(${i})"`)});
+(S.fr||[]).forEach((f,i)=>{if(f.live)h=h.replace(`код от ${new Date(f.u).toLocaleDateString('ru-RU')}`,`в сети: ${new Date(f.u).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})} · трофеев ${f.tr||0}`)});return h}}
+// ===== block35: сезонные события =====
+// [id, название, начало MM-DD, конец MM-DD, босс, тренировок, заказов, [цвет ауры, название ауры], титул, украшение, описание]
+const SEV=[
+['ny','Новогодний сезон','12-10','01-10','Морозный Король Лени',8,15,['#8fe3ff','Аура снегопада'],'Дух Зимы','snow','Город засыпает под снегом, а Морозный Король хочет, чтобы ты проспал всю зиму.'],
+['vd','Неделя сердец','02-07','02-16','Тень Одиночества',4,8,['#ff4f9a','Аура сердец'],'Сердцеед','heart','Поддержи конфидантов и докажи Тени Одиночества, что ты не один.'],
+['sp','Весеннее пробуждение','03-20','04-03','Тень Спячки',6,12,['#7be07b','Аура цветения'],'Весенний вихрь','petal','Мир просыпается. Пора и тебе стряхнуть зимнюю лень.'],
+['su','Летний фестиваль','06-20','07-10','Знойный Демон',8,15,['#ffb000','Аура солнца'],'Летний герой','spark','Фестиваль в разгаре, но Знойный Демон шепчет лечь в тень и ничего не делать.'],
+['hw','Ночь Хэллоуина','10-24','11-03','Тыквенный Жнец',5,10,['#ff7a00','Аура тыквы'],'Тыквенный король','bat','Тыквенный Жнец собирает души тех, кто пропускает тренировки.']];
+function sevNow(t){const d=new Date(t||Date.now()),md=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),y=d.getFullYear();
+for(const e of SEV){const wrap=e[2]>e[3],on=wrap?(md>=e[2]||md<=e[3]):(md>=e[2]&&md<=e[3]);if(!on)continue;const sy=wrap&&md<=e[3]?y-1:y,ey=wrap?sy+1:sy,from=sy+'-'+e[2],to=ey+'-'+e[3];return {e,key:e[0]+sy,from,to,left:ldDiff(ldate(d.getTime()),to)}}return null}
+function sevProg(v){const ds=new Set((S.log||[]).map(l=>l.d).filter(d=>d>=v.from&&d<=v.to)),q=Object.keys(S.qd||{}).filter(d=>d>=v.from&&d<=v.to).reduce((a,d)=>a+(S.qd[d]||[]).length,0);return {w:ds.size,q}}
+const sevAura=e=>'aus_'+e[0];
+function sevEnsure(){SEV.forEach(e=>{const id=sevAura(e);if((S.own||[]).includes(id)&&!SHOP.find(x=>x[0]==id))SHOP.push([id,'au',e[7][0],e[7][1],0])});SEV.forEach(e=>{const id='ts_'+e[0];if((S.own||[]).includes(id)&&!TTL.find(t=>t[0]==id))TTL.push([id,e[8],0,null,''])})}
+sevEnsure();
+const sevCard=()=>{const v=sevNow();if(!v)return '';const e=v.e,p=sevProg(v),bd=(S.sevb||[]).includes(v.key),got=(S.sev||[]).includes(v.key),okW=p.w>=e[5],okQ=p.q>=e[6];
+return `<div class='c sev sev-${e[9]}'><div class='row sp' style='flex-wrap:nowrap'><b class='sevt'>${e[1]}</b><span class='mu'>${v.left<=0?'последний день':'ещё '+v.left+' '+plw(v.left,'день','дня','дней')}</span></div><div style='margin-top:6px'>${e[10]}</div>
+<div class='mu' style='margin-top:8px'>Задание сезона</div><div class='row sp'><span>Тренировки</span><b>${Math.min(p.w,e[5])} / ${e[5]}</b></div><div class='bar'><i style='width:${Math.min(100,p.w/e[5]*100)}%;background:var(--ac)'></i></div><div class='row sp' style='margin-top:4px'><span>Заказы</span><b>${Math.min(p.q,e[6])} / ${e[6]}</b></div><div class='bar'><i style='width:${Math.min(100,p.q/e[6]*100)}%;background:var(--ac)'></i></div>
+<div class='mu' style='margin-top:6px'>Награда: ${e[7][1].toLowerCase()}, титул «${e[8]}» и 150 монет.</div>
+<div class='row' style='margin-top:10px'>${got?`<b>Награда сезона получена</b>`:okW&&okQ?`<button class='r' onclick="sevClaim()">Забрать награду</button>`:''}${bd?`<span class='mu'>${e[4]} повержен</span>`:S.seb&&S.plan.length?`<button onclick="openWo()">Продолжить бой</button>`:`<button class='${got||okW&&okQ?'g':''}' onclick="sevFight()">Бой: ${e[4]}</button>`}</div></div>`};
+function sevClaim(){const v=sevNow();if(!v)return;const e=v.e,p=sevProg(v);if(p.w<e[5]||p.q<e[6])return toast('Задание сезона ещё не выполнено');S.sev=S.sev||[];if(S.sev.includes(v.key))return;S.sev.push(v.key);S.own=S.own||[];[sevAura(e),'ts_'+e[0]].forEach(id=>{if(!S.own.includes(id))S.own.push(id)});S.coins+=150;sevEnsure();save();r();
+scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${ic('sun')}</div><b>${e[1]}: награда</b><div class='mu'>${e[7][1]} · титул «${e[8]}» · +150 монет</div></div><div class='sf'>Сезонное событие</div>`,5200)}
+function sevFight(){const v=sevNow();if(!v)return;if((S.sevb||[]).includes(v.key))return toast('Сезонный босс уже повержен');if(S.plan.length&&!S.seb)return toast('Сначала заверши текущий бой');S.sel=['legs','back','chest','sh','abs'];build(0);if(!S.plan.length)return;S.plan.forEach(p=>p.n+=1);S.seb=v.key;save();r();setTimeout(openWo,60)}
+{const _f=fin;fin=function(){const k=S.seb,tot=S.plan.reduce((a,p)=>a+p.n,0),s=S.plan.reduce((a,p)=>a+p.d,0);_f();if(!k||!s)return;S.seb=0;if(s>=tot){(S.sevb=S.sevb||[]).push(k);S.coins+=50;gain(150);const e=SEV.find(e=>k.startsWith(e[0]));setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${ic('skull')}</div><b>${e?e[4]:'Сезонный босс'} повержен</b><div class='mu'>+150 XP · +50 монет</div></div>`,4800),2600)}save()}}
+{const _w=woR;woR=function(){_w();if(S.seb){const e=SEV.find(e=>S.seb.startsWith(e[0])),n=$('#wo .wn');if(e&&n)n.textContent=e[4]}}}
+{const _p=bgPick;bgPick=function(){const wo=$('#wo');if(S.seb&&wo&&wo.style.display!='none')return 'boss';return _p()}}
+{const _v=view1;view1=function(){let h=_v();if(S.tab=='train'&&cur()=='train'){const k=sevCard();if(k){const a=h.indexOf("<div class='c moonc");h=a>=0?h.slice(0,a)+k+h.slice(a):h}}return h}}
+// украшения сезона
+function decoSync(){const v=sevNow(),on=v&&S.ob&&S.deco!==false&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);let o=$('#deco');if(!on){if(o)o.remove();return}const t=v.e[9];if(o&&o.dataset.t==t)return;if(o)o.remove();o=document.createElement('div');o.id='deco';o.dataset.t=t;
+const sh={snow:`<i class='dsn'></i>`,heart:`<svg viewBox='0 0 24 24'><path d='M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z' fill='#ff4f9a'/></svg>`,petal:`<i class='dpt'></i>`,spark:`<i class='dsp'></i>`,bat:`<svg viewBox='0 0 32 16'><path d='M16 6c1-3 3-4 4-4-1 2 0 3 1 3 2 0 3-2 3-3 2 2 6 3 8 3-3 1-5 4-5 7-2-2-4-2-5-1-1-1-3-2-5-2-2 0-4 1-5 2-1-1-3-1-5 1 0-3-2-6-5-7 2 0 6-1 8-3 0 1 1 3 3 3 1 0 2-1 1-3 1 0 3 1 4 4z' fill='#111'/></svg>`}[t];
+let h='';for(let i=0;i<16;i++){const x=(i*61)%100,d=(i*37)%9,s=8+(i*7)%10,dur=9+(i*13)%8;h+=`<span style='left:${x}%;animation-delay:-${d}s;animation-duration:${dur}s;width:${s}px;height:${s}px'>${sh}</span>`}o.innerHTML=h;document.body.appendChild(o)}
+{const _r=r;r=function(){_r.apply(this,arguments);try{decoSync()}catch(e){}}}
+const decoCard=()=>sevNow()?`<div class='c'><div class='row sp'><div><h3>Украшения сезона</h3><div class='mu'>${sevNow().e[1]}: ${{snow:'снег',heart:'сердечки',petal:'лепестки',spark:'искры',bat:'летучие мыши'}[sevNow().e[9]]} на экране</div></div><button class='${S.deco===false?'':'g'}' onclick="S.deco=S.deco===false?true:false;save();r()">${S.deco===false?'Включить':'Выключить'}</button></div></div>`:'';
+{const _s=setView;setView=function(){const h=_s();return h.replace(/(<div class='c'><h3>Тема приложения)/,decoCard()+'$1')}}
+// ===== block36: меню героя для новых разделов =====
+GR.hero.push('records','trophies','reports');Object.assign(LB,{records:'Рекорды',trophies:'Трофеи',reports:'Отчёты'});
+{const i=HM.findIndex(x=>x[0]=='settings');HM.splice(i<0?HM.length:i,0,
+['trophies','crown','Трофеи',()=>Object.keys(S.tro||{}).length+' из '+TRO.length],
+['records','star','Рекорды',()=>{const n=S.prc||0;return n?'побито: '+n:'впиши повторы в бою'}],
+['reports','scroll','Отчёты недели',()=>{const n=Object.keys(S.wrs||{}).length;return n?n+' '+plw(n,'неделя','недели','недель'):'по воскресеньям'}])}
+{const _v=view1;view1=function(){const c=cur();if(S.tab=='hero'){if(c=='records')return recView();if(c=='trophies')return troView();if(c=='reports')return wrView()}return _v()}}
+Object.assign(TUT,{
+'hero:records':['star','Рекорды','Здесь твои лучшие результаты по каждому упражнению.',['На экране боя перед «Подход выполнен» впиши, сколько сделал повторов и с каким весом.','Первый подход становится точкой отсчёта. Побил его — «Новый рекорд» и +25 XP.','Для упражнений без веса считаются повторы, для планки — секунды.']],
+'hero:trophies':['crown','Трофеи','Коллекция наград за большие вехи.',['Трофеи открываются сами, когда выполнишь условие: 10 тренировок, месяц без вредной привычки, победа над Тенью Полнолуния.','За каждый трофей дают монеты.','У закрытых трофеев видно, сколько осталось.']],
+'hero:reports':['scroll','Отчёты недели','Каждое воскресенье после 18:00 сенсей подводит итоги.',['Тренировки из запланированных, подходы, опыт, заказы, рекорды и настроение по дневнику.','Оценка недели от S до E и совет на следующую.','За разбор недели +30 XP. Все прошлые отчёты хранятся здесь.']]});
 
 function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
