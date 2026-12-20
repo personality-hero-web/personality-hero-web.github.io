@@ -383,6 +383,25 @@ textarea{font:inherit;width:100%;min-height:90px;background:#fff;color:#000;bord
 .sosi b{font-size:34px;letter-spacing:0}
 #acc button:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){.sosc{animation-duration:28s}}
+.phab{position:relative;margin:12px 0 10px;border:3px solid #000;background:radial-gradient(circle at 50% 60%,#fff 0 46%,transparent 47%),repeating-linear-gradient(-45deg,rgba(0,0,0,.06) 0 6px,transparent 6px 12px),#f4f4f4;box-shadow:5px 5px 0 var(--pa,var(--ac));padding:8px 8px 0;overflow:hidden;cursor:pointer;user-select:none}
+.phab .part,.phab>.psv{display:block;width:72%;max-width:260px;margin:0 auto;animation:pbob 2.6s ease-in-out infinite}
+.phab .part{position:relative}.phab .part .psv{display:block;width:100%}.phab .part img{display:none;width:100%;height:auto}
+.phab.sad .part{animation:pbob 4.5s ease-in-out infinite;filter:saturate(.6)}.phab.happy .part{animation:pbob 1.6s ease-in-out infinite}
+.phab.egg>.psv{animation:pwob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes pbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pwob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.phab.pjump .part{animation:pjump .5s ease-out}@keyframes pjump{0%{transform:translateY(0)}40%{transform:translateY(-22px) scale(1.04)}100%{transform:translateY(0)}}
+.pht{position:absolute;bottom:30%;width:22px;height:22px;color:var(--pa,var(--ac));animation:pheart 1.1s ease-out forwards;pointer-events:none}.pht svg{width:100%;height:100%}
+@keyframes pheart{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-90px) scale(1.2)}}
+.psay{position:relative;margin:8px auto 10px;max-width:86%;background:#000;color:#fff;font-weight:800;font-size:13px;padding:8px 12px;text-align:center;transform:skew(-6deg)}
+.psay:before{content:'';position:absolute;top:-9px;left:50%;border:9px solid transparent;border-top:0;border-bottom-color:#000;transform:translateX(-50%)}
+.pbr{display:grid;grid-template-columns:92px 1fr 54px;align-items:center;gap:8px;margin-top:7px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}.pbr b{text-align:right;font-size:12px}.pbr .bar{margin:0}
+.pnm{font-size:20px}.ptag{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;padding:3px 8px;border:2px solid #000;background:#fff;color:#000}.ptag.r1{background:#000;color:#fff}.ptag.r2{background:var(--pa,var(--ac));color:#fff}
+.pev{font-size:13px;padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.25)}.pev:last-child{border:0}
+.pet0{text-align:center}.plock{width:72px;height:72px;margin:6px auto 10px;color:var(--ac)}.plock svg{width:100%;height:100%}
+.c.pwarn{display:flex;gap:12px;align-items:center;cursor:pointer;border-color:var(--ac)!important}.pwarn>svg{width:34px;height:34px;flex:none;color:var(--ac)}
+@media (prefers-reduced-motion:reduce){.phab .part,.phab>.psv{animation:none}}
+h3.psh{display:inline-block;background:#000;color:#fff!important;padding:5px 12px;margin:14px 0 8px;transform:skew(-8deg);box-shadow:3px 3px 0 var(--ac)}
 </style></head><body>
 <div id="t"></div><div id="app"></div>
 <nav><div id="nv"></div></nav>
@@ -1904,6 +1923,146 @@ BTD.svc=sv.length+(sv.length?' ('+sv.map(s=>String(s.uuid).slice(4,8)).join(',')
 if(!sv.some(s=>/^0000180d/i.test(s.uuid))){try{await B.disconnect({deviceId:id})}catch(e){}return btHelp('Браслет подключился, но пульс не отдаёт. Включи на нём трансляцию пульса и попробуй ещё раз.')}
 BTD.step='получение пульса';try{BTN.ls.push(await B.addListener('notification|'+id+'|'+HRS+'|'+HRM,ev=>{const v=hexDV(ev&&ev.value);if(v.byteLength<2)return;hrSet(v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1))}));
 await tmo(B.startNotifications({deviceId:id,service:HRS,characteristic:HRM}),10000,'notify');toast('Пульс подключён: '+(name||'браслет'))}catch(e){BTD.err=errS(e);btHelp('Браслет нашёлся, но не начал присылать пульс.')}}
+
+// ===== block41: питомец-компаньон (тамагочи) =====
+IC.egg='f:M12 1C7.5 1 4 8.5 4 14a8 8 0 0 0 16 0c0-5.5-3.5-13-8-13zM9 9l3 2 3-2-1 4h-4z';
+// [id, имя, аркан, редкость 0/1/2, цвет, фразы]
+const PSP=[['ember','Искорка','Колесница',0,'#ff6a1f',['Вперёд, в бой!','Я горю от нетерпения!','Ещё подход? Я в деле!']],
+['frost','Иней','Звезда',0,'#3fb8ff',['Холодная голова, горячее сердце.','Смотри, я сверкаю!','Звёзды за нас.']],
+['owl','Ухоня','Отшельник',0,'#9a5cff',['Тише… я думаю.','Знание — тоже сила.','Почитаем вечером?']],
+['pup','Бублик','Справедливость',0,'#ffa400',['Я тебя охраняю!','Гав! Ты молодец!','Никаких поблажек лени!']],
+['kitsune','Кицунэ','Луна',1,'#ff4fa3',['Хи-хи, я всё видела.','Луна сегодня красивая.','Поиграем?']],
+['gryph','Грифоша','Император',1,'#e8b400',['Королевский порядок!','Я буду великим.','Корону не трогать!']],
+['reaper','Жнечик','Смерть',1,'#22c7b8',['Бу! Испугался?','Я добрый, честно.','Лень я заберу с собой.']],
+['drake','Драконыш','Солнце',2,'#ff2b2b',['Р-р-р! Я сильный!','Солнце внутри меня!','Летим к рекорду!']],
+['sirin','Сирин','Влюблённые',2,'#16bfae',['Спою тебе песенку.','Ты мне очень дорог.','Ля-ля, день прекрасен!']]];
+const PRN=['обычный','редкий','легендарный'],PSTN=['','Малыш','Подросток','Взрослый','Пробуждённый'],PST=[0,0,300,1000,2500];
+// товары: [id, вид, имя, описание, цена, эффект]
+const PIT=[['f1','food','Ягодная булочка','Сытость +30',15,{food:30}],['f2','food','Онигири','Сытость +40, настроение +10',25,{food:40,joy:10}],
+['f3','food','Протеиновый батончик','Сытость +45, здоровье +5',30,{food:45,hp:5}],['f4','food','Праздничный торт','Сытость +100, настроение +30',90,{food:100,joy:30}],
+['t1','toy','Мячик','Настроение +25',20,{joy:25}],['t2','toy','Маска-пищалка','Настроение +45',45,{joy:45}],
+['m1','care','Лекарство','Здоровье +40',50,{hp:40}],['m2','care','Эликсир роста','Опыт питомца +200',120,{xp:200}]];
+// аксессуары: [id, имя, описание, цена, бонусы]
+const PAC=[['bow','Бантик','Настроение падает на 15% медленнее',60,{joy:.85}],['scarf','Шарфик','Голод растёт на 15% медленнее',90,{hun:.85}],
+['mask','Маска-домино','+15% опыта питомцу',150,{xpm:1.15}],['phones','Наушники','+10 настроения после каждой тренировки',120,{wo:10}],
+['crown','Корона','+25% опыта, настроение падает на 10% медленнее',400,{xpm:1.25,joy:.9}]];
+const PEGG=[['egg','Яйцо персоны','Из него вылупится случайный питомец: обычный, редкий или легендарный.',120],['egg2','Золотое яйцо','Шанс на редкого и легендарного питомца намного выше.',400]];
+const pSp=id=>PSP.find(x=>x[0]==id)||PSP[0],pAc=p=>{const a=PAC.find(x=>x[0]==(p&&p.acc));return a?a[4]:{}};
+const petLive=()=>{const p=S.pet;return !!(p&&!p.egg&&!p.dead)};
+const petStage=x=>x>=PST[4]?4:x>=PST[3]?3:x>=PST[2]?2:1;
+const petDays=p=>Math.max(0,Math.floor(((p.dead?p.dd:Date.now())-p.born)/864e5));
+function petEvt(t){const p=S.pet;if(!p)return;(p.ev=p.ev||[]).unshift([Date.now(),t]);p.ev=p.ev.slice(0,8)}
+function petTick(){const p=S.pet;if(!p||p.egg||p.dead)return;const now=Date.now();let h=(now-(p.t||now))/36e5;if(!(h>0)){p.t=now;return}
+const a=pAc(p),lw=(S.log||[]).slice(-1)[0],lazy=!lw||lw.d<day(3);
+while(h>0&&!p.dead){const dt=Math.min(1,h);h-=dt;
+p.food=Math.max(0,p.food-1.6*dt*(a.hun||1));p.joy=Math.max(0,p.joy-(1+(lazy?.8:0))*dt*(a.joy||1));
+if(p.food<=0||p.joy<=0)p.hp=Math.max(0,p.hp-1.2*dt*(p.food<=0&&p.joy<=0?1.5:1));else if(p.food>=40&&p.joy>=40)p.hp=Math.min(100,p.hp+.5*dt);
+if(p.hp<=0){p.dead=1;p.dd=now-h*36e5;p.why=p.food<=0?'голод':'тоска: давно не было тренировок и радостей'}}
+p.t=now;if(p.dead)save()}
+function petGrow(){const p=S.pet;if(!petLive())return;const s=petStage(p.xp);if(s>p.st){p.st=s;petEvt(`${p.nm} вырос: теперь ${PSTN[s].toLowerCase()}!`);
+setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>★</div><b>${esc(p.nm)} эволюционирует!</b><div class='mu'>Новая стадия: ${PSTN[s]}</div></div><div class='sf'>Питомец растёт</div>`,4200),900)}}
+function petXp(n){const p=S.pet;if(!petLive()||!(n>0))return;p.xp+=Math.round(n*(pAc(p).xpm||1));petGrow()}
+// достижения влияют на питомца
+{const _g=gain;gain=function(xp){_g(xp);if(petLive()&&xp>0){const p=S.pet;petXp(xp*.5);p.joy=Math.min(100,p.joy+Math.min(10,xp/8))}}}
+{const _f=fin;fin=function(){const n=(S.log||[]).length;_f.apply(this,arguments);if((S.log||[]).length>n&&petLive()){const p=S.pet,b=25+(pAc(p).wo||0);p.joy=Math.min(100,p.joy+b);p.lw=day();p.wo=(p.wo||0)+1;petEvt(`Тренировка! ${p.nm} прыгает от радости (+${b} настроения)`);save()}}}
+{const _c=chk;chk=function(i){const was=(S.habits[i]&&S.habits[i].dd||[]).includes(day());_c(i);if(!was&&(S.habits[i].dd||[]).includes(day())&&petLive()){const p=S.pet;p.joy=Math.min(100,p.joy+5);petEvt(`Чистый день против «${S.habits[i].n}». ${p.nm} гордится тобой`);save()}}}
+{const _r=r;r=function(){petTick();const p=S.pet;if(p&&p.dead&&!p.ds){p.ds=1;save();setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><b>${esc(p.nm)} умер</b><div class='mu'>Причина: ${p.why}. Прожил ${petDays(p)} дн.</div></div><div class='sf'>Покойся с миром</div>`,5200),600)}_r()}}
+setInterval(()=>{if(S.pet&&!S.pet.egg&&!S.pet.dead){const was=S.pet.dead;petTick();if(S.tab=='hero'&&cur()=='pet'&&!document.querySelector('#acc'))r();else if(S.pet.dead&&!was)r()}},6e4);
+// рисунки-заглушки (пока нет артов): свой силуэт и детали у каждого вида
+function petSvg(sp,st,mood,acc){const A=pSp(sp)[4],K="stroke='#000' stroke-width='4' stroke-linejoin='round'",s=[0,.72,.86,1,1.08][st]||1;let back='',front='',body;
+const sad=mood=='sad',happy=mood=='happy';
+if(sp=='reaper')body=`<path d='M48 120a52 52 0 0 1 104 0v52l-13-10-13 10-13-10-13 10-13-10-13 10-13-10z' fill='#fff' ${K}/>`;
+else body=`<ellipse cx='100' cy='126' rx='58' ry='50' fill='#fff' ${K}/>`;
+if(st==4)back+=`<circle cx='100' cy='118' r='86' fill='none' stroke='${A}' stroke-width='6' stroke-dasharray='14 10'/><circle cx='100' cy='118' r='74' fill='none' stroke='#000' stroke-width='2'/>`;
+if(sp=='ember'){back+=`<path d='M146 150q34 4 30-26' fill='none' ${K}/><path d='M176 126q-12-14 0-30 12 16 0 30z' fill='${A}' ${K}/>`;if(st>=2)front+=`<path d='M86 80q4-22 14-30 4 14 14 30z' fill='${A}' ${K}/>`;if(st>=3)front+=`<circle cx='100' cy='161' r='8' fill='none' stroke='${A}' stroke-width='4'/>`}
+if(sp=='frost'){back+=`<path d='M44 118l-8-22 18 6 2-24 16 14 10-24 12 20 12-20 10 24 16-14 2 24 18-6-8 22z' fill='${A}' ${K}/>`;if(st>=3)front+=`<path d='M100 84l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z' fill='${A}' stroke='#000' stroke-width='2'/>`}
+if(sp=='owl'){back+=`<path d='M54 98l-6-26 26 14zM146 98l6-26-26 14z' fill='#000'/>`;if(st>=2)back+=`<path d='M40 130q-4-66 60-66t60 66q-20-34-60-34t-60 34z' fill='${A}' ${K}/>`;if(st>=3)front+=`<rect x='150' y='132' width='18' height='24' rx='4' fill='${A}' ${K}/><path d='M159 132v-10' ${K}/>`}
+if(sp=='pup'){back+=`<ellipse cx='50' cy='112' rx='14' ry='26' transform='rotate(18 50 112)' fill='${A}' ${K}/><ellipse cx='150' cy='112' rx='14' ry='26' transform='rotate(-18 150 112)' fill='${A}' ${K}/>`;if(st==1)front+=`<path d='M50 96q50-50 100 0z' fill='#d9d9d9' ${K}/>`;if(st>=3)front+=`<path d='M100 140l14 6q0 14-14 20-14-6-14-20z' fill='${A}' ${K}/>`}
+if(sp=='kitsune'){const n=st==4?5:Math.min(st,3);for(let k=0;k<n;k++){const ang=-40+k*(80/Math.max(1,n-1||1));back+=`<path d='M100 150q60 ${-10-k*4} 70 -60q-30 10 -40 40z' fill='${A}' ${K} transform='rotate(${n>1?ang:0} 100 150)'/>`}
+back+=`<path d='M58 96l-4-38 30 24zM142 96l4-38-30 24z' fill='#fff' ${K}/><path d='M60 86l-2-18 14 12zM140 86l2-18-14 12z' fill='${A}'/>`;front+=`<path d='M94 84q6-8 12 0-6-3-12 0z' fill='${A}'/>`}
+if(sp=='gryph'){back+=`<path d='M44 128q-24-10-20-36 18 6 26 22zM156 128q24-10 20-36-18 6-26 22z' fill='#fff' ${K}/>`;front+=`<path d='M92 122h16l-8 12z' fill='${A}' ${K}/>`;if(st>=2)front+=`<path d='M82 82l6-14 6 10 6-14 6 14 6-10 6 14z' fill='${A}' ${K}/>`}
+if(sp=='reaper'){front+=`<path d='M52 108q2-46 48-46t48 46q-20-20-48-20t-48 20z' fill='#444' ${K}/>`;if(st>=2)back+=`<path d='M164 172v-96' ${K}/><path d='M164 78q-30-8-40 14 22-6 40 0z' fill='${A}' ${K}/>`}
+if(sp=='drake'){back+=`<path d='M48 120q-34-30-20-60 14 20 34 30zM152 120q34-30 20-60-14 20-34 30z' fill='${A}' ${K}/>`;front+=`<path d='M74 86l-6-20 16 10zM126 86l6-20-16 10z' fill='${A}' ${K}/>`;if(st==1)front+=`<path d='M62 92l10-14 10 10 10-12 10 12 10-12 10 12 10-10 10 14q-40-22-80 0z' fill='#fff' ${K}/>`;if(st>=3)front+=`<circle cx='100' cy='161' r='7' fill='${A}' stroke='#000' stroke-width='3'/>`}
+if(sp=='sirin'){back+=`<path d='M150 140q30-6 34 20-20 0-30-8z' fill='${A}' ${K}/><path d='M150 150q26 10 20 32-16-8-22-22z' fill='${A}' ${K}/>`;front+=`<path d='M92 122h16l-8 10z' fill='#000'/><path d='M74 84q26-30 52 0l-6 4q-20-14-40 0z' fill='${A}' ${K}/><circle cx='100' cy='66' r='5' fill='${A}' ${K}/>`}
+const ey=sad?`<path d='M72 104l14 4M128 104l-14 4' ${K}/><ellipse cx='80' cy='120' rx='8' ry='9' fill='#000'/><ellipse cx='120' cy='120' rx='8' ry='9' fill='#000'/>`
+:happy?`<path d='M70 118q10-14 20 0M110 118q10-14 20 0' fill='none' ${K}/>`
+:`<ellipse cx='80' cy='116' rx='9' ry='12' fill='#000'/><ellipse cx='120' cy='116' rx='9' ry='12' fill='#000'/><circle cx='83' cy='111' r='3.5' fill='#fff'/><circle cx='123' cy='111' r='3.5' fill='#fff'/>`;
+const mouth=sp=='gryph'||sp=='sirin'?'':sad?`<path d='M92 146q8-8 16 0' fill='none' ${K}/>`:`<path d='M90 140q5 7 10 0 5 7 10 0' fill='none' ${K}/>`;
+const blush=`<ellipse cx='66' cy='134' rx='9' ry='5' fill='${A}' opacity='.75'/><ellipse cx='134' cy='134' rx='9' ry='5' fill='${A}' opacity='.75'/>`;
+const feet=sp=='reaper'||sp=='sirin'?'':`<ellipse cx='78' cy='174' rx='14' ry='8' fill='#fff' ${K}/><ellipse cx='122' cy='174' rx='14' ry='8' fill='#fff' ${K}/>`;
+let ac='';if(acc=='bow')ac=`<path d='M126 78l18-10v20zM126 78l-18-10v20z' fill='${A}' ${K}/><circle cx='126' cy='78' r='5' fill='#000'/>`;
+if(acc=='scarf')ac=`<path d='M54 146q46 16 92 0v12q-46 16-92 0z' fill='${A}' ${K}/><path d='M128 156l6 22 12-4-6-20' fill='${A}' ${K}/>`;
+if(acc=='mask')ac=`<path d='M62 106q38-12 76 0v18q-38 8-76 0z' fill='#000'/><ellipse cx='80' cy='116' rx='8' ry='7' fill='#fff'/><ellipse cx='120' cy='116' rx='8' ry='7' fill='#fff'/><circle cx='80' cy='116' r='4' fill='#000'/><circle cx='120' cy='116' r='4' fill='#000'/>`;
+if(acc=='phones')ac=`<path d='M50 118q0-58 50-58t50 58' fill='none' stroke='#000' stroke-width='7'/><rect x='38' y='108' width='18' height='28' rx='6' fill='${A}' ${K}/><rect x='144' y='108' width='18' height='28' rx='6' fill='${A}' ${K}/>`;
+if(acc=='crown')ac=`<path d='M76 82l-4-26 16 14 12-20 12 20 16-14-4 26z' fill='#ffd21f' ${K}/>`;
+return `<svg viewBox='0 0 200 200' class='psv'><g transform='translate(100 118) scale(${s}) translate(-100 -118)'>${back}${feet}${body}${front}${ey}${mouth}${blush}${ac}</g></svg>`}
+function eggSvg(gold,taps){const A=gold?'#e8b400':'#e5171f',K="stroke='#000' stroke-width='4'";const cr=['',`<path d='M84 96l10 10-6 10 10 8' fill='none' ${K}/>`,`<path d='M84 96l10 10-6 10 10 8M118 120l-8 10 8 8-6 12' fill='none' ${K}/>`,`<path d='M84 96l10 10-6 10 10 8M118 120l-8 10 8 8-6 12M70 140l14-4 6 10 12-6' fill='none' ${K}/>`][Math.min(3,taps||0)];
+return `<svg viewBox='0 0 200 200' class='psv'><defs><clipPath id='egc'><path d='M100 30c-30 0-52 52-52 88a52 52 0 0 0 104 0c0-36-22-88-52-88z'/></clipPath></defs><path d='M100 30c-30 0-52 52-52 88a52 52 0 0 0 104 0c0-36-22-88-52-88z' fill='#fff'/><g clip-path='url(#egc)'>${[...Array(7)].map((_,i)=>[...Array(7)].map((_,j)=>(i+j)%2?`<path d='M${30+i*24} ${40+j*24}l12-12 12 12-12 12z' fill='${gold?A:'#000'}' opacity='${gold?.55:.9}'/>`:'').join('')).join('')}</g><path d='M100 30c-30 0-52 52-52 88a52 52 0 0 0 104 0c0-36-22-88-52-88z' fill='none' ${K}/><path d='M100 98l6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2z' fill='${A}' ${K}/>${cr}<ellipse cx='100' cy='176' rx='50' ry='8' fill='${A}' ${K}/></svg>`}
+function graveSvg(){const K="stroke='#000' stroke-width='4'";return `<svg viewBox='0 0 200 200' class='psv'><path d='M60 178v-96a40 40 0 0 1 80 0v96z' fill='#fff' ${K}/><path d='M100 92v40M84 108h32' ${K}/><ellipse cx='100' cy='180' rx='64' ry='8' fill='#000'/><circle cx='150' cy='60' r='8' fill='#9ad7ff' ${K}/><path d='M150 52q8-16 0-28' fill='none' stroke='#9ad7ff' stroke-width='3'/><path d='M70 172q4-14 10-4' fill='none' stroke='#e5171f' stroke-width='5'/></svg>`}
+// настоящая картинка img/pet_<вид>_<стадия>.webp поверх заглушки, если она есть
+const petArt=(sp,st,mood,acc)=>`<div class='part'>${petSvg(sp,st,mood,acc)}<img src='img/pet_${sp}_${st}.webp' alt='' onload="this.previousElementSibling.style.display='none';this.style.display='block'" onerror="this.remove()"></div>`;
+function petMood(p){return p.food<25||p.joy<25||p.hp<40?'sad':p.joy>=75&&p.food>=50?'happy':'ok'}
+function petSay(p){if(p.hp<40)return 'Мне плохо… Нужно лекарство или забота.';if(p.food<25)return 'Я очень голоден… Покорми меня!';if(p.joy<25){const lw=(S.log||[]).slice(-1)[0];return !lw||lw.d<day(3)?'Мы давно не тренировались… Мне скучно.':'Поиграй со мной!'}
+const L=pSp(p.sp)[5];return L[(new Date().getHours()+(p.pat||0))%L.length]}
+const pbar=(n,v,c)=>`<div class='pbr'><span>${n}</span><div class='bar'><i style='width:${Math.round(v)}%;background:${v<25?'#e5171f':c}'></i></div><b>${Math.round(v)}</b></div>`;
+function petView(){const p=S.pet;
+if(!p)return `<h2>Питомец</h2><div class='c pet0'><div class='plock'>${ic('egg')}</div><b>Вкладка закрыта</b><p class='mu'>Купи яйцо в магазине. Из него вылупится случайный питомец: обычный, редкий или легендарный. Он растёт от твоих тренировок и побед над врагами, а если его забросить, умрёт.</p><button style='width:100%' onclick="petShopGo()">В магазин за яйцом</button>${(S.pgr||[]).length?`<div class='mu' style='margin-top:12px'>Кладбище питомцев: ${S.pgr.map(g=>esc(g.nm)+' ('+g.days+' дн.)').join(', ')}</div>`:''}</div>`;
+if(p.egg)return `<h2>Питомец</h2><div class='c petc'><div class='phab egg' onclick="petTap()">${eggSvg(p.gold,p.taps)}</div><b style='display:block;text-align:center'>${p.gold?'Золотое яйцо':'Яйцо персоны'}</b><p class='mu' style='text-align:center'>Постучи по яйцу ${3-(p.taps||0)} ${plw(3-(p.taps||0),'раз','раза','раз')}, чтобы помочь питомцу вылупиться.</p></div>`;
+if(p.dead)return `<h2>Питомец</h2><div class='c petc'><div class='phab'>${graveSvg()}</div><b style='display:block;text-align:center'>${esc(p.nm)} умер</b><p class='mu' style='text-align:center'>Причина: ${p.why}. Прожил ${petDays(p)} дн., стадия «${PSTN[p.st]}».</p><button style='width:100%' onclick="petBury()">Попрощаться</button><div class='mu' style='margin-top:8px;text-align:center'>Новое яйцо можно купить в магазине.</div></div>`;
+const sp=pSp(p.sp),nx=PST[p.st+1],inv=S.pinv||{},mood=petMood(p);
+const items=PIT.filter(x=>inv[x[0]]>0).map(x=>`<button class='chip' onclick="petUse('${x[0]}')">${x[2]} ×${inv[x[0]]}</button>`).join('');
+const accs=PAC.filter(a=>(S.pown||[]).includes(a[0])).map(a=>`<button class='chip ${p.acc==a[0]?'on':''}' onclick="petWear('${a[0]}')">${a[1]}</button>`).join('');
+return `<h2>Питомец</h2><div class='c petc' style='--pa:${sp[4]}'>
+<div class='row sp'><div><b class='pnm'>${esc(p.nm)}</b> <button class='hl' onclick="petRen()">переименовать</button></div><span class='ptag r${sp[3]}'>${PRN[sp[3]]}</span></div>
+<div class='mu'>${sp[2]} · ${PSTN[p.st]} · ${petDays(p)} ${plw(petDays(p),'день','дня','дней')}</div>
+<div class='phab ${mood}' onclick="petPat()">${petArt(p.sp,p.st,mood,p.acc)}<div class='psay'>${esc(petSay(p))}</div></div>
+${pbar('Сытость',p.food,'var(--ac)')}${pbar('Настроение',p.joy,'var(--pa,var(--ac))')}${pbar('Здоровье',p.hp,'#22b35a')}
+<div class='pbr'><span>Рост</span><div class='bar'><i style='width:${nx?Math.min(100,(p.xp-PST[p.st])/(nx-PST[p.st])*100):100}%;background:#fff'></i></div><b>${nx?p.xp+'/'+nx:'макс.'}</b></div>
+<h3 style='margin-top:14px'>Покормить и поиграть</h3>${items?`<div class='row' style='gap:6px;flex-wrap:wrap'>${items}</div>`:`<div class='mu'>В сумке пусто. Еда и игрушки продаются в магазине.</div>`}
+${accs?`<h3 style='margin-top:12px'>Аксессуары</h3><div class='row' style='gap:6px;flex-wrap:wrap'>${accs}</div>`:''}
+<button style='width:100%;margin-top:12px' onclick="petShopGo()">Магазин для питомца</button></div>
+${(p.ev||[]).length?`<div class='c'><h3>Что было</h3>${p.ev.slice(0,6).map(e=>`<div class='pev'>${esc(e[1])}</div>`).join('')}</div>`:''}
+<div class='c mu'>Сытость падает примерно на 40 в день, настроение на 25. Тренировки, заказы и чистые дни против врагов радуют питомца и дают ему опыт роста. Без еды или без тренировок 3+ дня он слабеет. Здоровье 0: питомец умирает, и нужно новое яйцо. Питомец может быть только один.</div>`}
+function petShopGo(){S.shc='pet';(S.sub=S.sub||{}).hero='shop';save();r();scrollTo(0,0)}
+function petTap(){const p=S.pet;if(!p||!p.egg)return;p.taps=(p.taps||0)+1;if(p.taps>=3)return petHatch();save();r();try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}
+function petHatch(){const p=S.pet,w=p.gold?[20,50,30]:[62,30,8];let x=Math.random()*100,rr=0;for(;rr<2&&x>=w[rr];rr++)x-=w[rr];
+const L=PSP.filter(s=>s[3]==rr),sp=L[Math.floor(Math.random()*L.length)];
+S.pet={sp:sp[0],nm:sp[1],born:Date.now(),t:Date.now(),food:80,joy:85,hp:100,xp:0,st:1,acc:null,ev:[],pat:0};petEvt(`${sp[1]} вылупился из яйца!`);save();r();
+scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>${rr==2?'★★★':rr==1?'★★':'★'}</div><b>Вылупился ${sp[1]}!</b><div class='mu'>${PRN[rr]} · аркан «${sp[2]}»</div></div><div class='sf'>Новый питомец</div>`,4600)}
+function petPat(){const p=S.pet;if(!petLive())return;const d=day();if(p.pd!=d){p.pd=d;p.pn=0}if(p.pn>=8)return toast(p.nm+' уже наобнимался сегодня');p.pn++;p.pat=(p.pat||0)+1;p.joy=Math.min(100,p.joy+3);save();r();
+const h=document.querySelector('.phab');if(h){h.classList.add('pjump');for(let k=0;k<4;k++){const s=document.createElement('i');s.className='pht';s.style.left=(25+Math.random()*50)+'%';s.style.animationDelay=k*.08+'s';s.innerHTML=ic('heart');h.appendChild(s)}}}
+function petUse(id){const p=S.pet,it=PIT.find(x=>x[0]==id),inv=S.pinv=S.pinv||{};if(!petLive()||!it||!(inv[id]>0))return;const e=it[5];
+if(e.food&&!e.joy&&!e.hp&&p.food>=95)return toast(p.nm+' сыт и не хочет есть');if(e.hp&&!e.food&&p.hp>=100)return toast(p.nm+' и так здоров');
+inv[id]--;if(e.food)p.food=Math.min(100,p.food+e.food);if(e.joy)p.joy=Math.min(100,p.joy+e.joy);if(e.hp)p.hp=Math.min(100,p.hp+e.hp);if(e.xp)petXp(e.xp);
+petEvt(`${p.nm}: ${it[2].toLowerCase()} (${it[3].toLowerCase()})`);save();r();toast(it[1]=='food'?'Ням! '+p.nm+' доволен':it[1]=='toy'?p.nm+' играет!':p.nm+' чувствует себя лучше');try{sfx('ok')}catch(e){}}
+function petWear(id){const p=S.pet;if(!petLive())return;p.acc=p.acc==id?null:id;save();r()}
+function petRen(){const p=S.pet;if(!petLive())return;phBox('Имя питомца','pen',`<input id='pnn' maxlength='16' value='${esc(p.nm)}' style='width:100%;font-size:18px'><button style='width:100%;margin-top:10px' onclick="petRenSave()">Сохранить</button><button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Отмена</button>`)}
+function petRenSave(){const v=String(($('#pnn')||{}).value||'').trim().slice(0,16);if(!v)return toast('Введи имя');S.pet.nm=v;accClose();save();r()}
+function petBury(){const p=S.pet;if(!p||!p.dead)return;(S.pgr=S.pgr||[]).push({nm:p.nm,sp:p.sp,st:p.st,days:petDays(p),d:day()});S.pgr=S.pgr.slice(-12);S.pet=null;save();r()}
+// магазин: раздел «Питомец»
+function petBuy(id){const eg=PEGG.find(x=>x[0]==id),it=PIT.find(x=>x[0]==id),ac=PAC.find(x=>x[0]==id),pr=eg?eg[3]:it?it[4]:ac?ac[3]:0;if(!pr)return;
+if(eg){const p=S.pet;if(p&&!p.dead)return toast(p.egg?'Яйцо уже ждёт: загляни во вкладку «Питомец»':'Питомец может быть только один');}
+if(ac&&(S.pown||[]).includes(id)){if(petLive()){petWear(id);return}return toast('Уже куплено')}
+if(S.coins<pr)return toast('Не хватает монет: нужно '+pr);S.coins-=pr;
+if(eg){if(S.pet&&S.pet.dead)petBury();S.pet={egg:1,gold:id=='egg2',taps:0,t:Date.now()};save();(S.sub=S.sub||{}).hero='pet';r();scrollTo(0,0);return toast('Яйцо твоё! Постучи по нему, чтобы оно вылупилось')}
+if(ac){(S.pown=S.pown||[]).push(id);if(petLive())S.pet.acc=id;save();r();return toast('Новый аксессуар: '+ac[1])}
+const inv=S.pinv=S.pinv||{};inv[id]=(inv[id]||0)+1;save();r();toast('В сумке: '+it[2]+' ×'+inv[id]);try{sfx('ok')}catch(e){}}
+function petShop(){const p=S.pet,inv=S.pinv||{},own=S.pown||[],has=p&&!p.dead;
+const row=(id,n,d,pr,btn)=>`<div class='c shr'><div><b>${n}</b><div class='mu'>${d}</div></div>${btn||`<button onclick="petBuy('${id}')">🪙 ${pr}</button>`}</div>`;
+return `<div class='c mu'>${has?(p.egg?'Яйцо уже куплено: загляни во вкладку «Питомец».':'Твой питомец: '+esc(p.nm)+'. Покорми его, порадуй игрушкой или купи аксессуар.'):'У тебя пока нет питомца. Купи яйцо, и вкладка «Питомец» в меню героя откроется.'}</div>
+<h3 class='psh'>Яйца</h3>${PEGG.map(e=>row(e[0],e[1],e[2],e[3],has?`<button disabled>Есть питомец</button>`:'')).join('')}
+<h3 class='psh'>Еда</h3>${PIT.filter(x=>x[1]=='food').map(x=>row(x[0],x[2],x[3]+(inv[x[0]]?' · в сумке '+inv[x[0]]:''),x[4])).join('')}
+<h3 class='psh'>Игрушки и уход</h3>${PIT.filter(x=>x[1]!='food').map(x=>row(x[0],x[2],x[3]+(inv[x[0]]?' · в сумке '+inv[x[0]]:''),x[4])).join('')}
+<h3 class='psh'>Аксессуары</h3>${PAC.map(a=>row(a[0],a[1],a[2],a[3],own.includes(a[0])?`<button class="${has&&p.acc==a[0]?'k':'g'}" onclick="petBuy('${a[0]}')">${has&&p.acc==a[0]?'Надет':'Надеть'}</button>`:'')).join('')}`}
+SHC.push(['pet','Питомец']);
+{const _s=shopView;shopView=function(){const h=_s();return (S.shc||'av')=='pet'?h+petShop():h}}
+// меню героя: вкладка «Питомец» (закрыта, пока нет питомца)
+GR.hero.push('pet');LB.pet='Питомец';
+HM.splice(1,0,['pet','egg','Питомец',()=>{const p=S.pet;if(!p)return 'закрыто · купи яйцо';if(p.egg)return 'яйцо ждёт';if(p.dead)return p.nm+' умер';const m=p.hp<40?'болеет':p.food<25?'голоден':p.joy<25?'грустит':p.joy>=75?'счастлив':'в порядке';return p.nm+' · '+m}]);
+{const _v=view1;view1=function(){if(S.tab=='hero'&&cur()=='pet')return petView();let h=_v();
+if(S.tab=='train'&&cur()=='train'&&petLive()){const p=S.pet,w=p.hp<40?'болеет':p.food<25?'голоден':p.joy<25?'грустит':'';if(w)h=`<div class='c pwarn' onclick="S.tab='hero';(S.sub=S.sub||{}).hero='pet';save();r();scrollTo(0,0)">${ic('egg')}<div><b>${esc(p.nm)} ${w}!</b><div class='mu'>${p.hp<40?'Здоровье '+Math.round(p.hp)+'. Если его не спасти, он умрёт.':p.food<25?'Покорми его едой из магазина.':'Потренируйся: так ты порадуешь и его.'}</div></div></div>`+h}
+return h}}
+TUT['hero:pet']=['egg','Питомец','Твой компаньон-тамагочи.',['Он растёт от тренировок, заказов и чистых дней: малыш, подросток, взрослый, пробуждённый.','Корми его и играй с ним: еда и игрушки продаются в магазине. Нажми на питомца, чтобы погладить.','Если долго не кормить и не тренироваться, он заболеет и умрёт. Тогда понадобится новое яйцо.']];
 
 function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
