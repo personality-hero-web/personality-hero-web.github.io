@@ -359,6 +359,30 @@ textarea{font:inherit;width:100%;min-height:90px;background:#fff;color:#000;bord
 .lg span{font-size:clamp(17px,6vw,30px);padding:3px 4px}
 .c>input{width:100%;display:block}
 .av{border-radius:0!important;transform:rotate(-3deg);width:150px;height:150px}
+.hinf{margin:0 0 12px;padding:7px 10px;background:#fff;color:#000!important;border:2.5px solid #000;box-shadow:3px 3px 0 #000;font-size:12px;font-weight:800}
+.hhp{margin-top:8px;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.hhp .bar{margin-top:4px}.hhp .bar i{background:var(--ac)}
+.hnx{text-align:center;font-size:12px;font-weight:700;margin-top:4px;opacity:.8}
+.hlk{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;margin-top:8px}
+.c button.hl,button.hl{background:none!important;border:0!important;box-shadow:none!important;transform:none!important;padding:2px 0!important;margin:0!important;color:inherit!important;font-size:12px!important;font-weight:800!important;text-decoration:underline;text-underline-offset:3px;opacity:.7;min-width:0;flex:0 0 auto;letter-spacing:0;text-transform:none}
+.hcal{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:12px}
+.hcal i{display:block;aspect-ratio:1;background:rgba(0,0,0,.08);border:2px solid currentColor;opacity:.55}
+.hcal i.on{background:var(--ac);opacity:1}.hcal i.td{outline:2px solid var(--ac);outline-offset:1px;opacity:1}.hcal i.pre{opacity:.15}.hcal i.hrl{background:#000;opacity:1;position:relative}.hcal i.hrl:after{content:'';position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#fff;transform:rotate(45deg)}
+.hcl{display:flex;justify-content:space-between;font-size:10px;font-weight:700;opacity:.6;margin-top:3px;text-transform:uppercase;letter-spacing:1px}
+.c button.sos{width:100%;margin-top:12px;background:var(--ac)!important;color:#fff!important;display:flex;align-items:center;justify-content:center;gap:8px}
+.sos svg{width:18px;height:18px}
+.hcv{text-align:center;font-size:12px;font-weight:700;margin-top:5px;opacity:.75}
+.c button.hpr{width:100%;margin-top:10px;font-size:13px}
+.hsv{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 10px;border:2px solid currentColor;font-weight:700;font-size:13px}
+.hsv svg{width:20px;height:20px;flex:0 0 auto}.hsv b{margin-left:auto;font-size:18px}
+.hsel{font:inherit;font-size:18px;padding:6px 8px;border:2.5px solid currentColor;background:#fff;color:#000}
+.sosb{position:relative;width:170px;height:170px;margin:14px auto}
+.sosc{position:absolute;inset:0;border-radius:50%;background:var(--ac);border:4px solid #000;animation:sosbr 14s ease-in-out infinite}
+@keyframes sosbr{0%{transform:scale(.55)}28.5%{transform:scale(1)}57%{transform:scale(1)}100%{transform:scale(.55)}}
+.sosi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:900;text-shadow:2px 2px 0 #000;z-index:1;text-transform:uppercase;letter-spacing:1px}
+.sosi b{font-size:34px;letter-spacing:0}
+#acc button:disabled{opacity:.55}
+@media (prefers-reduced-motion:reduce){.sosc{animation-duration:28s}}
 </style></head><body>
 <div id="t"></div><div id="app"></div>
 <nav><div id="nv"></div></nav>
@@ -467,7 +491,7 @@ setTimeout(chkTod,900);setInterval(chkTod,6e4);
 function motiv(){const h=S.hl[day()]||{},l=S.log[S.log.length-1],hr=new Date().getHours(),a=[];
 if(!l||l.d<day(3))a.push('Уже 3+ дня без тренировки — герой ржавеет. Пора в бой!');
 if((h.st||0)>=8000)a.push('8000 шагов позади — отличный день!');else if(hr>=17)a.push('До дневной цели осталось '+(8000-(h.st||0))+' шагов. Короткая прогулка?');
-if(S.habits[0])a.push('Серия «'+S.habits[0].n+'»: '+Math.floor((Date.now()-S.habits[0].st)/864e5)+' дн. Не сдавайся!');
+if(S.habits[0])a.push('Серия «'+S.habits[0].n+'»: '+hDays(S.habits[0])+' дн. Не сдавайся!');
 if(h.sl&&h.sl<6)a.push('Сон меньше 6 часов — сегодня лучше облегчить нагрузку.');
 if(!a.length)a.push('Каждый подход — это XP. Вперёд!');
 if((S.pf||{}).bd=='После полуночи'&&hr>=22)a.unshift('Отбой! Мышцы растут во сне.');return '💬 '+({'Строгий':'Без оправданий. ','С юмором':'Эй, герой! '}[(S.pf||{}).cs]||'')+a[new Date().getDate()%a.length]}
@@ -501,8 +525,8 @@ return `<h2>🍙 Питание</h2><div class="c"><div class="row sp"><b>Кал
 <div class="c"><h3>Добавить еду</h3><div class="row"><input id="fn" placeholder="Что съел"><input id="fk" type="number" placeholder="ккал"><input id="fp" type="number" placeholder="белок г"></div><button style="margin-top:8px" onclick="addFood()">Добавить +5 XP</button>
 ${fd.map((x,i)=>`<div class="ex"><span>${x.n} <span class="mu">${x.k} ккал · ${x.p} г</span></span><button class="g" onclick="delFood(${i})">✕</button></div>`).join('')}</div>
 <div class="c"><h3>Моя норма</h3><div class="row"><input id="gk" type="number" value="${S.goal.k}"><input id="gp" type="number" value="${S.goal.p}"><button class="g" onclick="setGoal()">Сохранить</button></div></div>`}
-if(T=='habit')return `<h2>🚫 Борьба с привычками</h2>${S.habits.length?'':'<div class="c mu">Выбери врага и начни серию без срывов. Каждый чистый день даёт XP.</div>'}
-${S.habits.map((h,i)=>{const d=Math.floor((Date.now()-h.st)/864e5);return `<div class="c"><div class="row sp"><b>${esc(h.n)}</b><button class="g" onclick="dl(${i})">✕</button></div><div class="rk hsk">${d}<small> дн.</small></div><div class="mu hsl">чистая серия</div><div class="row" style="margin-top:12px"><button class="k" style="flex:1" onclick="chk(${i})">${h.last==day()?'✔ Сегодня чисто':'Сегодня чисто +20 XP'}</button><button class="g" onclick="rel(${i})">Срыв</button></div>${htip(h.n)}</div>`}).join('')}
+if(T=='habit')return `<h2>🚫 Борьба с привычками</h2>${S.habits.length?'<div class="mu hinf">Дни прибавляются, только когда ты сам нажимаешь «Сегодня чисто».</div>':'<div class="c mu">Выбери врага и начни охоту. Каждый чистый день, который ты отметишь, даёт XP.</div>'}
+${S.habits.map((h,i)=>hCard(h,i)).join('')}
 <div class="c"><h3>Новый враг</h3>${habChips()}<div class="row" style="margin-top:12px"><input id="hn" placeholder="Своя привычка"><button onclick="addH()">Добавить</button></div></div>`;
 const au=SHOP.find(x=>x[0]==S.au)[2],av=SHOP.find(x=>x[0]==S.av)[2];
 return `<div class="c hero" style="--au:${au}"><div class="av">${av}</div><div class="rk">${rk[0]}</div><div style="text-align:center;font-weight:800">Ранг · ${rk[1]}</div>
@@ -1147,7 +1171,7 @@ const openSet=()=>{S.tab='hero';(S.sub=S.sub||{}).hero='settings';save();r();scr
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#nv button');if(b&&/go\('hero'\)/.test(b.getAttribute('onclick')||''))(S.sub=S.sub||{}).hero='hero'},true);
 // титулы: покупаются за монеты, но только после реального достижения
 const qTot=()=>Object.values(S.qd||{}).reduce((a,d)=>a+d.length,0)+Object.values(S.hq||{}).reduce((a,d)=>a+d.length,0);
-const hMax=()=>Math.max(0,...(S.habits||[]).map(h=>Math.floor((Date.now()-h.st)/864e5)));
+const hMax=()=>Math.max(0,...(S.habits||[]).map(h=>hDays(h)));
 const TTL=[['t0','Искатель',0,null,''],['t1','Охотник на теней',100,()=>(S.log||[]).length>=10,'10 тренировок'],['t2','Мастер заказов',200,()=>qTot()>=50,'50 выполненных заказов'],['t3','Душа компании',200,()=>(S.fr||[]).length>=3,'3 конфиданта'],['t4','Железная воля',250,()=>hMax()>=14,'14 дней без срыва в любой привычке'],['t5','Охотник на боссов',300,()=>(S.bk||0)>=1,'победа над боссом недели'],['t6','Покоритель дворцов',500,()=>(S.trs||[]).length>=1,'покорённый дворец'],['t7','Хозяин своей жизни',500,()=>Object.keys(S.di||{}).length>=30,'30 записей в дневнике'],['t8','Неудержимый',600,()=>(S.log||[]).length>=50,'50 тренировок'],['t9','Бессмертный',1000,()=>ri()>=5,'ранг S']];
 const ttlNow=()=>(TTL.find(t=>t[0]==S.ttl)||TTL[0])[1];
 function buyT(id){const t=TTL.find(x=>x[0]==id);if(!t)return;S.own=S.own||[];if(S.own.includes(id)||!t[2]){if(!S.own.includes(id))S.own.push(id);S.ttl=id;save();r();return toast('Титул: '+t[1])}if(t[3]&&!t[3]())return toast('Сначала: '+t[4]);if(S.coins<t[2])return toast('Не хватает монет');S.coins-=t[2];S.own.push(id);S.ttl=id;save();r();toast('Новый титул: '+t[1]);try{sfx('persona')}catch(e){}}
@@ -1286,7 +1310,7 @@ const TUT={
 'train:palace':['crown','Дворец месяца','Каждый месяц новый дворец. Его владыка питается одной из твоих слабостей.',['Выбери цель месяца: тренировки, заказы, чистые дни без привычек или шаги.','Выполни её, и откроется бой с владыкой — длинная тяжёлая тренировка.','Победа даёт сокровище, монеты, рост характеристик и может пробудить новую персону.']],
 'train:body':['arm','Тело','Карта восстановления мышц.',['Процент показывает, насколько группа отдохнула после тренировок.','Выше 80% — мышцу можно снова нагружать. Ниже — дай ей отдохнуть.','Авто-подбор на вкладке «Сражение» опирается на эти цифры.']],
 'board:board':['scroll','Доска заказов','Задания на день, как на доске охотника. Каждый день новые.',['5 заказов: часть подобрана под твои цели, слабости и привычки.','Выполнил — нажми «Принять»: получишь опыт, монеты и рост характеристик. Все пять — бонус.','«Охота на врагов» — отдельные задания против твоих вредных привычек.','«Свиток дня» — книга и совет. Свитком из магазина можно обновить заказы.']],
-'board:habit':['skull','Враги','Вредные привычки, с которыми ты борешься.',['Каждый день без срыва нажимай «Сегодня чисто»: серия растёт, приходит опыт.','Сорвался — честно нажми «Срыв». Серия начнётся заново, это нормально.','У каждого врага есть совет дня, а на доске — задания против него.','Внизу можно добавить врага из списка или своего.']],
+'board:habit':['skull','Враги','Вредные привычки, с которыми ты борешься.',['Каждый день без срыва нажимай «Сегодня чисто»: дни прибавляются только по твоим отметкам. Забыл — отметь вчера.','Тянет — жми «Тянет!» и пережди 3 минуты с дыханием. За победу над тягой дают опыт.','Сорвался — честно нажми «Срыв». Серия начнётся заново, рекорд и сэкономленное останутся.','У каждого врага есть совет дня, а на доске — задания против него.','Внизу можно добавить врага из списка или своего.']],
 'coach:coach':['mask','Сенсей','Твой ИИ-тренер. Он знает ответы из теста и твой прогресс.',['Спроси о технике, плане, питании или о том, как не сорваться.','Готовые вопросы под полем помогут начать.','В приложении на телефоне сенсею нужен свой прокси: адрес вводится в настройках.']],
 'coach:music':['note','Музыка','Твой плейлист для тренировок.',['Добавь треки с телефона: они сохранятся и будут играть внизу экрана.','Есть ссылки на альбомы саундтреков.','Пока играет твоя музыка, фоновая музыка приложения молчит. Её можно выключить в настройках.']],
 'life:food':['leaf','Питание','Дневник еды и твоя норма.',['Добавляй приёмы пищи: калории и белок считаются за день.','Норма рассчитана по тесту, её можно поменять в «Моя норма».','Запись еды тоже приносит немного опыта.']],
@@ -1740,6 +1764,76 @@ function hqPerm(L,sd){const a=[...Array(L).keys()];let h=sd>>>0||1;for(let i=L-1
 hqToday=function(){const hs=[...new Set((S.habits||[]).map(h=>h.n))];if(!hs.length)return [];const D=dNo(),N=3,slots=[];
 if(hs.length>=N){const o=D%hs.length;for(let k=0;k<N;k++)slots.push([hs[(o+k)%hs.length],0])}else{for(let k=0;k<N;k++){const n=hs[(k+D)%hs.length];slots.push([n,slots.filter(x=>x[0]==n).length])}}
 return slots.map(([n,j])=>{const p=HQ[n]||HQG,L=p.length,u=D*N+j+Number(hSalt()||0)*7,c=Math.floor(u/L),pos=u%L,i=hqPerm(L,seed(n))[pos],q=p[i];return {id:n+'|'+i,n,t:q[0].split('{n}').join(esc(n)),xp:q[1],st:q[2]}})};
+
+// ===== block39: враги — дни только по отметкам, удары по тени, «Тянет!», экономия =====
+const MSH=[[1,'Первый удар',10],[3,'Тень дрогнула',20],[7,'Неделя свободы',50],[14,'Две недели',80],[30,'Месяц свободы',150],[60,'Два месяца',250],[90,'Враг повержен',400],[180,'Полгода',700],[365,'Год свободы',1200]];
+const HTIME=['Скроллинг соцсетей','Порно'],HNOM=['Плохая дисциплина','Социопатия'],HNOS=['Социопатия'],HCUR=['₽','€','$','Ft','₴','₸','zł','Br'];
+const hSd=h=>new Date(h.st||Date.now()).toISOString().slice(0,10);
+function hN(h){if(!h||h.c!=null)return h;
+if(Date.now()-(h.st||0)<6e4){Object.assign(h,{c:0,dd:[],hs:[],rd:[],b:0,tot:0,ms:0,xg:[]});return h}
+const s0=hSd(h),t=day(),dd=Object.keys(S.cdays||{}).filter(k=>k>=s0&&k<=t);if(h.last&&h.last>=s0&&h.last<=t&&!dd.includes(h.last))dd.push(h.last);dd.sort();
+h.dd=dd.slice(-120);h.hs=dd.slice(-60);h.c=dd.length;h.b=Math.max(h.b||0,h.c);h.tot=Math.max(h.tot||0,h.c);h.ms=MSH.filter(m=>m[0]<=h.c).reduce((a,m)=>m[0],0);h.xg=dd.slice(-30);return h}
+function hDays(h){return h?(hN(h).c||0):0}
+function hAdd(h,t){if(h.dd.includes(t))return 0;h.dd.push(t);h.dd.sort();h.dd=h.dd.slice(-120);h.hs=[...new Set([...(h.hs||[]),t])].sort().slice(-60);h.c++;h.tot=(h.tot||0)+1;h.b=Math.max(h.b||0,h.c);return 1}
+function hMile(h){const got=MSH.filter(m=>m[0]<=h.c&&m[0]>(h.ms||0));if(!got.length)return;const m=got[got.length-1],co=got.reduce((a,x)=>a+x[2],0);S.coins+=co;h.ms=m[0];save();
+scn('long',`<div class='sw'></div><div class='cc'><div class='s5'>★</div><b>${m[1]}</b><div class='mu'>«${esc(h.n)}»: ${h.c} ${plw(h.c,'чистый день','чистых дня','чистых дней')} · +${co} монет</div></div><div class='sf'>${m[0]>=90?'Тень повержена':'Удар по тени'}</div>`,4200)}
+// «Сегодня чисто»: дни прибавляются только по нажатию
+{const _c=chk;chk=function(i){const h=hN(S.habits[i]);if(!h)return;const t=day();if(h.dd.includes(t))return toast('Сегодня уже засчитано');h.xg=h.xg||[];
+if(h.xg.includes(t)){h.last=t;(S.cdays=S.cdays||{})[t]=1;toast('Снова отмечено')}else{h.last='';_c(i);h.xg.push(t);h.xg=h.xg.slice(-30)}
+hAdd(h,t);save();hMile(h);r()}}
+function hYest(i){const h=hN(S.habits[i]);if(!h)return;const y=day(1);if(h.dd.includes(y))return toast('Вчера уже отмечено');if(y<hSd(h))return toast('Враг появился только сегодня: вчера не считается');
+hAdd(h,y);if(!h.last||h.last<y)h.last=y;(S.cdays=S.cdays||{})[y]=1;h.xg=h.xg||[];if(!h.xg.includes(y)){h.xg.push(y);gain(10)}else toast('Вчера отмечено');save();hMile(h);r()}
+function hUndo(i){const h=hN(S.habits[i]);if(!h)return;const t=day();if(!h.dd.includes(t))return;h.dd=h.dd.filter(x=>x!=t);h.hs=(h.hs||[]).filter(x=>x!=t);h.c=Math.max(0,h.c-1);h.tot=Math.max(0,(h.tot||0)-1);h.last=h.dd.length?h.dd[h.dd.length-1]:'';
+if(S.cdays&&!S.habits.some(x=>x!==h&&(x.dd||[]).includes(t)))delete S.cdays[t];save();r();toast('Отметка за сегодня снята')}
+function hEdit(i){const h=hN(S.habits[i]);if(!h)return;phBox('Сколько чистых дней?','pen',`<p>Поставь своё число, если счётчик неточный. Дальше дни прибавляются, только когда ты сам нажимаешь «Сегодня чисто».</p>
+<input id='hev' type='number' inputmode='numeric' min='0' max='5000' value='${h.c}' style='width:100%;font-size:20px;text-align:center'>
+<button style='width:100%;margin-top:10px' onclick="hSet(${i})">Сохранить</button><button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Отмена</button>`)}
+function hSet(i){const h=hN(S.habits[i]),v=parseInt(($('#hev')||{}).value,10);if(!h)return;if(!(v>=0))return toast('Введи число');const n=Math.min(v,5000);
+h.c=n;h.b=Math.max(h.b||0,n);h.tot=Math.max(h.tot||0,n);h.ms=Math.max(h.ms||0,MSH.filter(m=>m[0]<=n).reduce((a,m)=>m[0],0));accClose();save();r();toast('Счётчик: '+n+' '+plw(n,'день','дня','дней'))}
+// срыв только после подтверждения
+function relAsk(i){const h=hN(S.habits[i]);if(!h)return;phBox('Был срыв?','skull',`<p>«${esc(h.n)}»: сейчас <b>${h.c} ${plw(h.c,'чистый день','чистых дня','чистых дней')}</b>. Счётчик начнётся с нуля, рекорд (${Math.max(h.b||0,h.c)}) и сэкономленное останутся.</p>
+<p class='mu'>Срыв — не конец охоты. Разбери, что его вызвало, и завтра снова в бой.</p>
+<button style='width:100%' onclick="relDo(${i})">Да, был срыв</button><button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Отмена</button>`)}
+function relDo(i){accClose();const h=hN(S.habits[i]);if(!h)return;h.b=Math.max(h.b||0,h.c);h.c=0;h.dd=[];h.rl=(h.rl||0)+1;const t=day();h.hs=(h.hs||[]).filter(x=>x!=t);h.rd=[...new Set([...(h.rd||[]),t])].sort().slice(-30);rel(i)}
+// «Тянет!»: переждать тягу 3 минуты с дыханием
+let SOS=null;
+function hSos(i){const h=S.habits[i];if(!h)return;if(SOS)clearInterval(SOS.t);SOS={i,t0:Date.now()};
+phBox('Тянет: «'+esc(h.n)+'»','shield',`<p>Тяга длится 3–5 минут и уходит сама. Дыши вместе с кругом: вдох, пауза, долгий выдох.</p>
+<div class='sosb'><div class='sosc'></div><div class='sosi'><b id='sost'>3:00</b><span id='sosl'>Вдох</span></div></div>${htip(h.n)}
+<button id='sosok' class='k' style='width:100%;margin-top:10px' onclick="sosWin()">Выдержал! +15 XP</button>
+<div class='row' style='margin-top:8px'><button class='g' style='flex:1' onclick="sosLose()">Сорвался</button><button class='g' style='flex:1' onclick="sosClose()">Закрыть</button></div>`);
+SOS.t=setInterval(sosTick,250);sosTick()}
+function sosTick(){const t=$('#sost');if(!t||!SOS){if(SOS)clearInterval(SOS.t);SOS=null;return}const e=(Date.now()-SOS.t0)/1e3,left=Math.max(0,180-e);
+t.textContent=left>0?Math.floor(left/60)+':'+String(Math.floor(left%60)).padStart(2,'0'):'Готово';const c=e%14,l=$('#sosl');if(l)l.textContent=c<4?'Вдох':c<8?'Пауза':'Выдох';
+const b=$('#sosok');if(b){const w=Math.max(0,60-e);b.disabled=w>0;b.textContent=w>0?'Продержись ещё '+Math.ceil(w)+' с':'Выдержал! +15 XP'}}
+function sosClose(){if(SOS)clearInterval(SOS.t);SOS=null;accClose()}
+function sosWin(){if(!SOS||Date.now()-SOS.t0<6e4)return;const h=S.habits[SOS.i];sosClose();if(!h)return;h.cv=(h.cv||0)+1;const d=S.cvd=S.cvd||{},t=day();d[t]=(d[t]||0)+1;
+Object.keys(d).forEach(k=>{if(k<day(60))delete d[k]});if(d[t]<=5){gain(15);try{sUp({wil:1})}catch(e){}}else toast('Тяга побеждена! Опыт за тяги сегодня уже набран');save();r()}
+function sosLose(){const i=SOS?SOS.i:-1;sosClose();if(i>=0)relAsk(i)}
+// сколько денег или времени уже сохранено
+const hMoney=x=>Math.round(x).toLocaleString('ru-RU')+' '+(S.hcur||'₽');
+const hTime=m=>m<60?Math.round(m)+' мин':(m<600?(m/60).toFixed(1).replace('.',','):Math.round(m/60))+' ч';
+function hSave(h,i){if(HNOM.includes(h.n))return '';const tm=HTIME.includes(h.n),v=+h.pr||0;
+if(!v)return `<button class='g hpr' onclick="hPrice(${i})">${tm?'Сколько времени уходило в день?':'Сколько денег уходило в день?'}</button>`;
+return `<div class='hsv'>${ic(tm?'moon':'coin')}<span>${tm?'Вернул себе':'Сэкономлено'}</span><b>${tm?hTime(v*(h.tot||0)):hMoney(v*(h.tot||0))}</b><button class='hl' onclick="hPrice(${i})">изменить</button></div>`}
+function hPrice(i){const h=S.habits[i];if(!h)return;const tm=HTIME.includes(h.n);
+phBox(tm?'Время на «'+esc(h.n)+'»':'Траты на «'+esc(h.n)+'»',tm?'moon':'coin',`<p>${tm?'Сколько минут в день у тебя уходило на это?':'Сколько ты в среднем тратил в день? Для сигарет: цена пачки, делённая на число дней, на которые её хватало.'}</p>
+<div class='row' style='gap:8px'><input id='hpv' type='number' inputmode='decimal' min='0' step='any' value='${h.pr||''}' style='flex:1;font-size:18px'>${tm?'<b>мин</b>':`<select id='hpc' class='hsel'>${HCUR.map(c=>`<option ${c==(S.hcur||'₽')?'selected':''}>${c}</option>`).join('')}</select>`}</div>
+<div class='mu' style='margin-top:6px'>Считается по всем чистым дням, вместе с прошлыми сериями.</div>
+<button style='width:100%;margin-top:10px' onclick="hPriceSave(${i})">Сохранить</button><button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Отмена</button>`)}
+function hPriceSave(i){const h=S.habits[i],v=parseFloat(String(($('#hpv')||{}).value||'').replace(',','.'));if(!h)return;if(!(v>=0))return toast('Введи число');h.pr=Math.min(v,1e6);const c=$('#hpc');if(c)S.hcur=c.value;accClose();save();r()}
+// карточка врага
+function hCard(h,i){hN(h);const t=day(),y=day(1),sd=hSd(h),c=h.c,nx=MSH.find(m=>m[0]>c),hp=c>=90?0:Math.round(100*(1-c/90)),done=h.dd.includes(t);
+const hs=h.hs||h.dd,rd=h.rd||[],cal=[...Array(28)].map((_,k)=>{const d=day(27-k);return `<i class='${hs.includes(d)?'on':rd.includes(d)?'hrl':''}${d==t?' td':''}${d<sd&&!hs.includes(d)&&!rd.includes(d)?' pre':''}'></i>`}).join('');
+const lk=[done?`<button class='hl' onclick="hUndo(${i})">Отменить отметку</button>`:'',!h.dd.includes(y)&&y>=sd?`<button class='hl' onclick="hYest(${i})">Отметить вчера</button>`:'',`<button class='hl' onclick="hEdit(${i})">Изменить число</button>`].join('');
+return `<div class="c hcard"><div class="row sp"><b>${esc(h.n)}</b><button class="g" onclick="dl(${i})">✕</button></div>
+<div class="hhp"><div class="row sp"><span>Тень «${esc(h.n)}»</span><span>${hp?'HP '+hp+'%':'Повержена'}</span></div><div class="bar"><i style="width:${hp}%"></i></div></div>
+<div class="rk hsk">${c}<small> ${plw(c,'день','дня','дней')}</small></div><div class="mu hsl">чистых дней · рекорд ${Math.max(h.b||0,c)}</div>
+${nx?`<div class="hnx">До удара «${nx[1]}» ещё ${nx[0]-c} ${plw(nx[0]-c,'день','дня','дней')} · +${nx[2]} монет</div>`:''}
+<div class="row" style="margin-top:12px"><button class="k" style="flex:1" onclick="chk(${i})">${done?'✔ Сегодня чисто':'Сегодня чисто +20 XP'}</button><button class="g" onclick="relAsk(${i})">Срыв</button></div>
+<div class="hlk">${lk}</div><div class="hcal">${cal}</div><div class="hcl"><span>4 недели назад</span><span>сегодня</span></div>
+${HNOS.includes(h.n)?'':`<button class="sos" onclick="hSos(${i})">${ic('shield')} Тянет! Переждать 3 минуты</button>${h.cv?`<div class="hcv">Побеждено тяг: ${h.cv}</div>`:''}`}
+${hSave(h,i)}${htip(h.n)}</div>`}
 
 function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
