@@ -1761,7 +1761,7 @@ Object.keys(HQX).forEach(k=>{HQ[k]=HQ[k]||[];const have=new Set(HQ[k].map(q=>q[0
 HQG.push(['Продержись сегодня на час дольше, чем вчера, без «{n}»',25,{wil:2}],['Найди, в какое время дня тебя тянет к «{n}», и займи это время другим',20,{int:2}],['Попроси близкого поддержать тебя в борьбе с «{n}»',20,{cha:2}],['Посчитай, сколько времени или денег у тебя забирает «{n}»',20,{int:2}],['Когда потянет к «{n}», выйди на 10 минут на улицу',20,{end:1,wil:1}],['Отметь, сколько дней ты уже держишься против «{n}»',15,{wil:1}],['Сделай 20 приседаний вместо «{n}»',20,{str:1,wil:1}],['Убери с глаз всё, что подталкивает к «{n}»',20,{wil:2}],['Запиши, каким ты будешь через месяц без «{n}»',15,{int:1,wil:1}],['Ляг спать вовремя: усталость подталкивает к «{n}»',20,{wil:1,end:1}]);
 // перемешанная очередь без повторов: каждое задание выпадает раз за круг
 function hqPerm(L,sd){const a=[...Array(L).keys()];let h=sd>>>0||1;for(let i=L-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
-hqToday=function(){const hs=[...new Set((S.habits||[]).map(h=>h.n))];if(!hs.length)return [];const D=dNo(),N=3,slots=[];
+hqToday=function(){const hs=[...new Set((S.habits||[]).map(h=>h.n))];if(!hs.length)return [];const D=dNo(),N=Math.max(3,hs.length),slots=[];
 if(hs.length>=N){const o=D%hs.length;for(let k=0;k<N;k++)slots.push([hs[(o+k)%hs.length],0])}else{for(let k=0;k<N;k++){const n=hs[(k+D)%hs.length];slots.push([n,slots.filter(x=>x[0]==n).length])}}
 return slots.map(([n,j])=>{const p=HQ[n]||HQG,L=p.length,u=D*N+j+Number(hSalt()||0)*7,c=Math.floor(u/L),pos=u%L,i=hqPerm(L,seed(n))[pos],q=p[i];return {id:n+'|'+i,n,t:q[0].split('{n}').join(esc(n)),xp:q[1],st:q[2]}})};
 
@@ -1834,6 +1834,76 @@ ${nx?`<div class="hnx">До удара «${nx[1]}» ещё ${nx[0]-c} ${plw(nx[0
 <div class="hlk">${lk}</div><div class="hcal">${cal}</div><div class="hcl"><span>4 недели назад</span><span>сегодня</span></div>
 ${HNOS.includes(h.n)?'':`<button class="sos" onclick="hSos(${i})">${ic('shield')} Тянет! Переждать 3 минуты</button>${h.cv?`<div class="hcv">Побеждено тяг: ${h.cv}</div>`:''}`}
 ${hSave(h,i)}${htip(h.n)}</div>`}
+
+// ===== block40: Health Connect напрямую через Android 14+, пульс по Bluetooth с выбором браслета =====
+const HCN=['READ_STEPS','READ_HEART_RATE','READ_WEIGHT','READ_SLEEP'],errS=e=>String(e&&e.message||e||'').slice(0,160);
+{const _old=syncHealth;syncHealth=async function(manual){if(!NATIVE)return;if(!HCD.sdk)await hnInfo();if(!(HCD.sdk>=34))return _old(manual);
+const N=HN();HCD.err='';HCD.n='';HCD.perm='';HCD.av='встроенный в Android';
+let st;try{st=await tmo(N.hcStatus(),5000,'статус')}catch(e){HCD.av='модуль не ответил';HCD.err=errS(e);return manual&&hcHelp('none')}
+if(!st.available){HCD.av='нет в системе';HCD.err=st.error||'';return manual&&hcHelp('none')}
+let g=st.granted||[];if(manual&&g.length<HCN.length){try{const q=await tmo(N.hcRequest(),180000,'разрешения');if(q.granted&&q.granted.length>=g.length)g=q.granted}catch(e){HCD.err=errS(e)}}
+HCD.perm=g.length+'/'+HCN.length;if(!g.length)return manual&&hcHelp('perm');
+let d;try{d=await tmo(N.hcRead(),45000,'чтение')}catch(e){HCD.err=errS(e);return manual&&hcHelp('none')}
+const o=S.hl[day()]=S.hl[day()]||{};let got=0;
+if(d.steps>0){o.st=Math.round(d.steps);got=1}
+if(d.hr>0){o.hr=Math.round(d.hr);got=1}
+if(d.weight>0){o.w=+(+d.weight).toFixed(1);got=1}
+if(d.sleep>0){o.sl=+(+d.sleep).toFixed(1);got=1}
+HCD.n=`шаги ${d.steps!=null?d.steps:'нет'} (${d.stepsN||0}), пульс ${d.hrN||0}, вес ${d.wN||0}, сон ${d.slN||0}`+((d.origins||[]).length?' · откуда: '+d.origins.join(', '):'');if(d.errors)HCD.err=d.errors;
+S.sync=Date.now();save();r();if(manual){if(got)toast('Данные браслета обновлены');else hcHelp('empty')}}}
+hcHelp=function(k){const sdk=HCD.sdk||0,fw=sdk>=34;
+const why=k=='perm'?(fw?'Hero пока не получил доступ к данным. Нажми «Открыть Health Connect»: откроется страница разрешений Hero, включи там всё.':'Hero не получил доступ к данным Health Connect.')
+:k=='empty'?'Доступ есть, но за сегодня в Health Connect нет данных. Значит, Mi Fitness их туда ещё не записал.'
+:k=='NotInstalled'?(fw?'Health Connect не ответил как встроенный сервис Android.':'На телефоне нет приложения Health Connect. Его нужно установить из Google Play.')
+:k=='NotSupported'?'Этот телефон не поддерживает Health Connect. Вводи шаги и пульс вручную ниже.'
+:k=='none'?'Health Connect не ответил.':'Шаги, пульс, сон и вес приходят с браслета через Health Connect. Настрой это один раз:';
+const diag=[HCD.dev,HCD.av&&('HC: '+HCD.av),HCD.perm&&('доступ: '+HCD.perm),HCD.n&&('данные: '+HCD.n),HCD.err&&('ошибка: '+HCD.err)].filter(Boolean).join(' · ');
+phBox('Шаги и пульс с браслета','heart',`<p>${why}</p>${k=='NotSupported'?'':`<ol class='igs'>
+${k=='NotInstalled'&&!fw?`<li>Установи <b>Health Connect</b> из Google Play (кнопка ниже откроет страницу).</li>`:''}
+<li>В <b>Mi Fitness</b>: Профиль › <b>Сторонние данные</b> › <b>Health Connect</b>. Включи и разреши записывать шаги, пульс, сон и вес.</li>
+<li>Нажми <b>«Открыть Health Connect»</b> ниже и включи для <b>Personality: Hero</b> все пункты чтения.</li>
+<li>Открой Mi Fitness и дождись синхронизации браслета. Данные попадают в Health Connect только после неё.</li>
+<li>Вернись сюда и нажми <b>«Проверить ещё раз»</b>.</li></ol>
+<button style='width:100%;margin-top:6px' onclick="hcOpen()">Открыть Health Connect</button>
+<button class='g' style='width:100%;margin-top:8px' onclick="syncHealth(1)">Проверить ещё раз</button>`}
+<button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Закрыть</button>${diag?`<div class='mu hdg'>${esc(diag)}</div>`:''}`)};
+// Bluetooth: выбор из уже подключённых к телефону устройств или поиск рядом, проверка, что браслет отдаёт пульс
+const BTD={};let BTL=[];
+const btB=()=>plug('BluetoothLe');
+btHelp=function(t){const diag=[BTD.step&&('шаг: '+BTD.step),BTD.dev&&('устройство: '+BTD.dev),BTD.svc&&('сервисы: '+BTD.svc),BTD.err&&('ошибка: '+BTD.err)].filter(Boolean).join(' · ');
+phBox('Пульс по Bluetooth','heart',`<p>${t}</p><ol class='igs'>
+<li>Включи на телефоне <b>Bluetooth</b>${NATIVE?' и <b>геолокацию</b>':''}.</li>
+${NATIVE?`<li>Разреши Hero доступ к <b>устройствам поблизости</b>: кнопка «Открыть разрешения Hero» ниже.</li>`:`<li>Открой Hero в <b>Chrome</b> на Android или компьютере: Safari и iPhone не умеют Bluetooth на сайтах.</li>`}
+<li>На самом браслете включи <b>трансляцию пульса</b> (Heart rate broadcast). Обычно это в настройках браслета или в приложении «Пульс» на нём.</li>
+<li>Нажми «Пульс по Bluetooth» и выбери браслет.</li></ol>
+<p class='mu'>Трансляция пульса есть не на всех моделях. Если на твоём браслете такого пункта нет, по Bluetooth пульс не получить: он будет приходить через Health Connect после синхронизации Mi Fitness.</p>
+${NATIVE?`<button class='g' style='width:100%;margin-top:6px' onclick="appSet()">Открыть разрешения Hero</button>`:''}
+<button style='width:100%;margin-top:8px' onclick="accClose()">Понятно</button>${diag?`<div class='mu hdg'>${esc(diag)}</div>`:''}`)};
+btNative=async function(){const B=btB();BTD.step='';BTD.dev='';BTD.svc='';BTD.err='';if(!B)return btHelp('Bluetooth-модуль не найден в этой версии приложения.');
+BTD.step='включение';try{await tmo(B.initialize({}),15000,'init')}catch(e){BTD.err=errS(e);return btHelp('Нет разрешения на Bluetooth.')}
+try{const en=await B.isEnabled();if(en&&en.value===false){try{await B.requestEnable()}catch(e){return btHelp('Bluetooth выключен.')}}}catch(e){}
+BTD.step='список устройств';const seen={};BTL=[];
+for(const f of [()=>B.getConnectedDevices({services:[]}),()=>B.getBondedDevices()]){try{const x=await tmo(f(),5000,'list');(x&&x.devices||[]).forEach(d=>{if(d&&d.deviceId&&!seen[d.deviceId]){seen[d.deviceId]=1;BTL.push(d)}})}catch(e){}}
+btPick()};
+function btPick(){phBox('Пульс по Bluetooth','heart',`<p>Сначала включи на браслете <b>трансляцию пульса</b>, потом выбери его здесь.</p>
+${BTL.length?`<div class='mu' style='margin:6px 0'>Подключены к телефону:</div>`+BTL.map((d,k)=>`<button class='g' style='width:100%;margin-top:6px;text-align:left' onclick="btUse(${k})">${esc(d.name||'Без названия')}</button>`).join(''):''}
+<button style='width:100%;margin-top:10px' onclick="btScan()">Искать рядом</button>
+<button class='g' style='width:100%;margin-top:8px' onclick="btHelp('Как подключить пульс с браслета:')">Как включить трансляцию</button>
+<button class='g' style='width:100%;margin-top:8px' onclick="accClose()">Закрыть</button>`)}
+function btUse(k){const d=BTL[k];if(d)btConn(d.deviceId,d.name)}
+async function btScan(){const B=btB();if(!B)return;accClose();BTD.step='поиск';let d;
+try{d=await B.requestDevice({optionalServices:[HRS]})}catch(e){const m=errS(e);if(/cancel/i.test(m))return toast('Поиск отменён');BTD.err=m;return btHelp('Браслет не найден.')}
+btConn(d.deviceId,d.name)}
+async function btConn(id,name){const B=btB();if(!B)return;accClose();BTD.dev=name||id;BTD.step='подключение';toast('Подключаюсь к '+(name||'браслету')+'…');
+try{if(BTN&&BTN.id&&BTN.id!==id){try{await B.disconnect({deviceId:BTN.id})}catch(e){}}
+for(const l of (BTN&&BTN.ls)||[]){try{l.remove()}catch(e){}}BTN={id,ls:[]};
+BTN.ls.push(await B.addListener('disconnected|'+id,()=>toast('Браслет отключился')));
+await tmo(B.connect({deviceId:id}),20000,'connect')}catch(e){BTD.err=errS(e);return btHelp('Не удалось подключиться к браслету.')}
+BTD.step='проверка пульса';let sv=[];try{sv=((await tmo(B.getServices({deviceId:id}),10000,'services')).services||[])}catch(e){BTD.err=errS(e)}
+BTD.svc=sv.length+(sv.length?' ('+sv.map(s=>String(s.uuid).slice(4,8)).join(',')+')':'');
+if(!sv.some(s=>/^0000180d/i.test(s.uuid))){try{await B.disconnect({deviceId:id})}catch(e){}return btHelp('Браслет подключился, но пульс не отдаёт. Включи на нём трансляцию пульса и попробуй ещё раз.')}
+BTD.step='получение пульса';try{BTN.ls.push(await B.addListener('notification|'+id+'|'+HRS+'|'+HRM,ev=>{const v=hexDV(ev&&ev.value);if(v.byteLength<2)return;hrSet(v.getUint8(0)&1?v.getUint16(1,true):v.getUint8(1))}));
+await tmo(B.startNotifications({deviceId:id,service:HRS,characteristic:HRM}),10000,'notify');toast('Пульс подключён: '+(name||'браслет'))}catch(e){BTD.err=errS(e);btHelp('Браслет нашёлся, но не начал присылать пульс.')}}
 
 function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
