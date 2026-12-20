@@ -1969,7 +1969,7 @@ function petXp(n){const p=S.pet;if(!petLive()||!(n>0))return;p.xp+=Math.round(n*
 {const _f=fin;fin=function(){const n=(S.log||[]).length;_f.apply(this,arguments);if((S.log||[]).length>n&&petLive()){const p=S.pet,b=25+(pAc(p).wo||0);p.joy=Math.min(100,p.joy+b);p.lw=day();p.wo=(p.wo||0)+1;petEvt(`Тренировка! ${p.nm} прыгает от радости (+${b} настроения)`);save()}}}
 {const _c=chk;chk=function(i){const was=(S.habits[i]&&S.habits[i].dd||[]).includes(day());_c(i);if(!was&&(S.habits[i].dd||[]).includes(day())&&petLive()){const p=S.pet;p.joy=Math.min(100,p.joy+5);petEvt(`Чистый день против «${S.habits[i].n}». ${p.nm} гордится тобой`);save()}}}
 {const _r=r;r=function(){petTick();const p=S.pet;if(p&&p.dead&&!p.ds){p.ds=1;save();setTimeout(()=>scn('long',`<div class='sw'></div><div class='cc'><b>${esc(p.nm)} умер</b><div class='mu'>Причина: ${p.why}. Прожил ${petDays(p)} дн.</div></div><div class='sf'>Покойся с миром</div>`,5200),600)}_r()}}
-setInterval(()=>{if(S.pet&&!S.pet.egg&&!S.pet.dead){const was=S.pet.dead;petTick();if(S.tab=='hero'&&cur()=='pet'&&!document.querySelector('#acc'))r();else if(S.pet.dead&&!was)r()}},6e4);
+setInterval(()=>{if(S.pet&&!S.pet.egg&&!S.pet.dead){const was=S.pet.dead;petTick();if(S.tab=='pet'&&!document.querySelector('#acc'))r();else if(S.pet.dead&&!was)r()}},6e4);
 // рисунки-заглушки (пока нет артов): свой силуэт и детали у каждого вида
 function petSvg(sp,st,mood,acc){const A=pSp(sp)[4],K="stroke='#000' stroke-width='4' stroke-linejoin='round'",s=[0,.72,.86,1,1.08][st]||1;let back='',front='',body;
 const sad=mood=='sad',happy=mood=='happy';
@@ -2052,12 +2052,12 @@ function petBuy(id){const eg=PEGG.find(x=>x[0]==id),it=PIT.find(x=>x[0]==id),ac=
 if(eg){const p=S.pet;if(p&&!p.dead)return toast(p.egg?'Яйцо уже ждёт: загляни во вкладку «Питомец»':'Питомец может быть только один');}
 if(ac&&(S.pown||[]).includes(id)){if(petLive()){petWear(id);return}return toast('Уже куплено')}
 if(S.coins<pr)return toast('Не хватает монет: нужно '+pr);S.coins-=pr;
-if(eg){if(S.pet&&S.pet.dead)petBury();S.pet={egg:1,gold:id=='egg2',taps:0,t:Date.now()};save();(S.sub=S.sub||{}).hero='pet';r();scrollTo(0,0);return toast('Яйцо твоё! Постучи по нему, чтобы оно вылупилось')}
+if(eg){if(S.pet&&S.pet.dead)petBury();S.pet={egg:1,gold:id=='egg2',taps:0,t:Date.now()};S.tab='pet';save();r();scrollTo(0,0);return toast('Яйцо твоё! Постучи по нему, чтобы оно вылупилось')}
 if(ac){(S.pown=S.pown||[]).push(id);if(petLive())S.pet.acc=id;save();r();return toast('Новый аксессуар: '+ac[1])}
 const inv=S.pinv=S.pinv||{};inv[id]=(inv[id]||0)+1;save();r();toast('В сумке: '+it[2]+' ×'+inv[id]);try{sfx('ok')}catch(e){}}
 function petShop(){const p=S.pet,inv=S.pinv||{},own=S.pown||[],has=p&&!p.dead;
 const row=(id,n,d,pr,btn)=>`<div class='c shr'><div><b>${n}</b><div class='mu'>${d}</div></div>${btn||`<button onclick="petBuy('${id}')">🪙 ${pr}</button>`}</div>`;
-return `<div class='c mu'>${has?(p.egg?'Яйцо уже куплено: загляни во вкладку «Питомец».':'Твой питомец: '+esc(p.nm)+'. Покорми его, порадуй игрушкой или купи аксессуар.'):'У тебя пока нет питомца. Купи яйцо, и вкладка «Питомец» в меню героя откроется.'}</div>
+return `<div class='c mu'>${has?(p.egg?'Яйцо уже куплено: загляни во вкладку «Питомец» внизу экрана.':'Твой питомец: '+esc(p.nm)+'. Покорми его, порадуй игрушкой или купи аксессуар.'):'У тебя пока нет питомца. Купи яйцо, и вкладка «Питомец» внизу экрана откроется.'}</div>
 <h3 class='psh'>Яйца</h3>${PEGG.map(e=>row(e[0],e[1],e[2],e[3],has?`<button disabled>Есть питомец</button>`:'')).join('')}
 <h3 class='psh'>Еда</h3>${PIT.filter(x=>x[1]=='food').map(x=>row(x[0],x[2],x[3]+(inv[x[0]]?' · в сумке '+inv[x[0]]:''),x[4])).join('')}
 <h3 class='psh'>Игрушки и уход</h3>${PIT.filter(x=>x[1]!='food').map(x=>row(x[0],x[2],x[3]+(inv[x[0]]?' · в сумке '+inv[x[0]]:''),x[4])).join('')}
@@ -2065,13 +2065,14 @@ return `<div class='c mu'>${has?(p.egg?'Яйцо уже куплено: загл
 SHC.push(['pet','Питомец']);
 {const _s=shopView;shopView=function(){const h=_s();return (S.shc||'av')=='pet'?h+petShop():h}}
 // меню героя: вкладка «Питомец» (закрыта, пока нет питомца)
-GR.hero.push('pet');LB.pet='Питомец';
-HM.splice(1,0,['pet','egg','Питомец',()=>{const p=S.pet;if(!p)return 'закрыто · купи яйцо';if(p.egg)return 'яйцо ждёт';if(p.dead)return p.nm+' умер';const m=p.hp<40?'болеет':p.food<25?'голоден':p.joy<25?'грустит':p.joy>=75?'счастлив':'в порядке';return p.nm+' · '+m}]);
-{const _v=view1;view1=function(){if(S.tab=='hero'&&cur()=='pet')return petView();let h=_v();
-if(S.tab=='train'&&cur()=='train'&&petLive()){const p=S.pet,w=p.hp<40?'болеет':p.food<25?'голоден':p.joy<25?'грустит':'';if(w)h=`<div class='c pwarn' onclick="S.tab='hero';(S.sub=S.sub||{}).hero='pet';save();r();scrollTo(0,0)">${ic('egg')}<div><b>${esc(p.nm)} ${w}!</b><div class='mu'>${p.hp<40?'Здоровье '+Math.round(p.hp)+'. Если его не спасти, он умрёт.':p.food<25?'Покорми его едой из магазина.':'Потренируйся: так ты порадуешь и его.'}</div></div></div>`+h}
+LB.pet='Питомец';
+if((S.sub||{}).hero=='pet'){S.sub.hero='hero';S.tab='pet'}
+const HMPET=(['pet','egg','Питомец',()=>{const p=S.pet;if(!p)return 'закрыто · купи яйцо';if(p.egg)return 'яйцо ждёт';if(p.dead)return p.nm+' умер';const m=p.hp<40?'болеет':p.food<25?'голоден':p.joy<25?'грустит':p.joy>=75?'счастлив':'в порядке';return p.nm+' · '+m}]);
+{const _v=view1;view1=function(){if(S.tab=='pet')return petView();let h=_v();
+if(S.tab=='train'&&cur()=='train'&&petLive()){const p=S.pet,w=p.hp<40?'болеет':p.food<25?'голоден':p.joy<25?'грустит':'';if(w)h=`<div class='c pwarn' onclick="S.tab='pet';save();r();scrollTo(0,0)">${ic('egg')}<div><b>${esc(p.nm)} ${w}!</b><div class='mu'>${p.hp<40?'Здоровье '+Math.round(p.hp)+'. Если его не спасти, он умрёт.':p.food<25?'Покорми его едой из магазина.':'Потренируйся: так ты порадуешь и его.'}</div></div></div>`+h}
 return h}}
-TUT['hero:pet']=['egg','Питомец','Твой компаньон-тамагочи.',['Он растёт от тренировок, заказов и чистых дней: малыш, подросток, взрослый, пробуждённый.','Корми его и играй с ним: еда и игрушки продаются в магазине. Нажми на питомца, чтобы погладить.','Если долго не кормить и не тренироваться, он заболеет и умрёт. Тогда понадобится новое яйцо.']];
+TUT['pet:pet']=['egg','Питомец','Твой компаньон-тамагочи.',['Он растёт от тренировок, заказов и чистых дней: малыш, подросток, взрослый, пробуждённый.','Корми его и играй с ним: еда и игрушки продаются в магазине. Нажми на питомца, чтобы погладить.','Если долго не кормить и не тренироваться, он заболеет и умрёт. Тогда понадобится новое яйцо.']];
 
-function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
+function r(){document.querySelector('nav').style.display=S.ob?'':'none';$('#app').innerHTML=px(S.ob?view():onb());$('#nv').innerHTML=[['train','sword','Бой'],['board','scroll','Заказы'],['coach','mask','Сенсей'],['life','heart','Здоровье'],['pet','egg','Питомец'],['hero','crown','Герой']].map(t=>`<button class="${S.tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b>${ic(t[1])}</b>${t[2]}</button>`).join('')}
 r();
 </script></body></html>
